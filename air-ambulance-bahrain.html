@@ -372,18 +372,22 @@
                 margin-right: -0.14em;
             }
 
-            /* soft white wash behind the text, fading into the photo */
+            /* soft white wash behind the text, built like the desktop one: fades to
+               the right and at the top/bottom. The blur is smaller because the
+               photo is drawn much smaller on a phone. */
             #home .hero-headline::before {
                 content: "";
                 position: absolute;
                 z-index: -1;
                 pointer-events: none;
-                inset: -2rem -2rem -2rem -1rem;
-                background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.82) 45%, rgba(255, 255, 255, 0.45) 75%, rgba(255, 255, 255, 0) 100%);
-                -webkit-backdrop-filter: blur(2px);
-                backdrop-filter: blur(2px);
-                -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-                mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+                inset: -3rem -5rem -3rem -1rem;
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.76) 45%, rgba(255, 255, 255, 0.42) 70%, rgba(255, 255, 255, 0) 96%);
+                -webkit-backdrop-filter: blur(0.5px);
+                backdrop-filter: blur(0.5px);
+                -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 60%, transparent 96%), linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(90deg, #000 0%, #000 60%, transparent 96%), linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+                mask-composite: intersect;
             }
 
             /* Bahrain photo: keep the crew and stretcher (bottom of the photo) in view */
