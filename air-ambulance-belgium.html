@@ -226,6 +226,244 @@
         .route-card { animation: route-in 0.35s ease both; }
         @keyframes route-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .route-card { animation: none; } }
+        /* Emergency call banner: only the red background should blink, the
+           white text stays fully solid. The background lives on a ::before
+           layer so its opacity animates independently of the text. */
+        .call-banner-blink-bg {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .call-banner-blink-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            border-radius: inherit;
+            background-color: #b7102a;
+            opacity: 0.95;
+            animation: call-banner-blink 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .call-banner-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Soft white haze behind the hero headline (text on the photo):
+           strongest behind the words, fading smoothly into the photo to the
+           right and at the top/bottom, with only a very light blur. */
+        @media (min-width: 769px) {
+            .hero-headline {
+                position: relative;
+                isolation: isolate;
+            }
+
+            .hero-headline::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                pointer-events: none;
+                -webkit-backdrop-filter: blur(2px);
+                backdrop-filter: blur(2px);
+                /* tablet: headline is centred, so the haze is centred too */
+                inset: -3rem -2rem;
+                background: radial-gradient(ellipse 55% 55% at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0) 100%);
+                -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 40%, transparent 100%);
+                mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 40%, transparent 100%);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            /* desktop: headline is on the left, so the haze runs in from the
+               left edge of the screen, stays strong behind the text (also the
+               long last line) and fades out to the right */
+            .hero-headline::before {
+                inset: -6rem -10rem -6rem -50vw;
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.8) calc(100% - 15rem), rgba(255, 255, 255, 0.45) calc(100% - 7rem), rgba(255, 255, 255, 0) 100%);
+                -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 13rem), transparent 100%), linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 13rem), transparent 100%), linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+                mask-composite: intersect;
+            }
+        }
+
+        @keyframes call-banner-blink {
+            50% {
+                opacity: 0.35;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #home {
+                min-height: 0;
+                /* the hero already starts below the nav + ticker on phones, so only a
+                   small top padding is needed (text starts near the top of the photo) */
+                padding-top: 1rem;
+                /* same light grey as the stats tiles section, so the tiles and the
+                   quote form below the photo sit on one continuous background */
+                background-color: #f8f9fa;
+            }
+
+            #home .hero-bg-mobile-top {
+                bottom: auto;
+                height: 300px;
+                background-position: top center;
+                transform: scale(1);
+            }
+
+            /* Phones: headline on the photo (left), crew visible on the right.
+               The photo is taller here so text and scene both fit. */
+            #home .hero-bg-mobile-top.hero-bg-belgium {
+                height: clamp(380px, 112vw, 470px);
+            }
+
+            #home .hero-headline {
+                align-self: flex-start;
+                width: 66%;
+                max-width: 24rem;
+                text-align: left;
+                position: relative;
+                isolation: isolate;
+                padding-top: 0;
+            }
+
+            #home .hero-headline > span {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            #home .hero-headline h1 {
+                font-size: clamp(1.35rem, 6.4vw, 2.3rem);
+            }
+
+            #home .hero-headline h1 > span {
+                font-size: clamp(1.6rem, 7.7vw, 2.8rem);
+            }
+
+            #home .hero-headline p {
+                font-size: clamp(0.8rem, 3.6vw, 1.15rem);
+            }
+
+            #home .hero-headline a {
+                padding: 0.7rem 1rem;
+                gap: 0.45rem;
+                font-size: clamp(0.58rem, 2.45vw, 0.75rem);
+                letter-spacing: 0.14em;
+            }
+
+            #home .hero-headline a > span:last-child {
+                margin-right: -0.14em;
+            }
+
+            /* soft white wash behind the text, built like the desktop one: fades to
+               the right and at the top/bottom. The blur is smaller because the
+               photo is drawn much smaller on a phone. */
+            #home .hero-headline::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                pointer-events: none;
+                inset: -3rem -5rem -3rem -1rem;
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.76) 45%, rgba(255, 255, 255, 0.42) 70%, rgba(255, 255, 255, 0) 96%);
+                -webkit-backdrop-filter: blur(0.5px);
+                backdrop-filter: blur(0.5px);
+                -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 60%, transparent 96%), linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(90deg, #000 0%, #000 60%, transparent 96%), linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+                mask-composite: intersect;
+            }
+
+            /* hero photo: keep the crew and stretcher in view */
+            #home .hero-bg-mobile-top.hero-bg-belgium {
+                background-position: right bottom;
+            }
+
+            #home .call-banner-mobile {
+                width: fit-content;
+                max-width: 92%;
+                margin: 0 auto;
+                padding: 0.6rem 1.1rem;
+                border-radius: 0.75rem;
+            }
+
+            #home .call-banner-mobile h2,
+            #home .call-banner-mobile p {
+                display: block;
+                font-size: 1rem;
+                line-height: 1.4;
+                margin: 0;
+            }
+
+            #home .call-banner-mobile p {
+                margin-top: 0.25rem;
+            }
+
+            #home .call-banner-mobile .material-symbols-outlined {
+                font-size: 1rem;
+                vertical-align: -2px;
+            }
+
+            #home .call-banner-mobile br {
+                display: none;
+            }
+
+            #home .quote-form-mobile {
+                margin-top: 7rem;
+            }
+
+            /* Phones: the hospital stats section (4 tiles) is moved
+               (by the script at the end of the page) between the hero photo and the
+               quote form. It starts where the photo ends and runs edge to edge. */
+            #home #global-network-section {
+                /* full width; the top margin is set by the script so the section
+                   starts exactly where the photo ends */
+                margin: 6.375rem calc(50% - 50vw) 0;
+                width: 100vw;
+                padding: 1.25rem 0;
+                background-color: #f8f9fa;
+                border: 0;
+            }
+
+            #home #global-network-section .container {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            /* same 1.25rem gap below the tiles as above them (cancels the 1rem flex gap) */
+            #home #global-network-section ~ .quote-form-mobile {
+                margin-top: -1rem;
+            }
+
+            /* Quote form on the light background: raised 3D card with a soft, blended edge */
+            #home .quote-form-mobile {
+                background-image: linear-gradient(180deg, #ffffff 0%, #ffffff 70%, #f9fbfd 100%);
+                border: 1px solid rgba(0, 53, 95, 0.08);
+                box-shadow:
+                    0 0 0 6px rgba(0, 53, 95, 0.035),
+                    inset 0 1px 0 rgba(255, 255, 255, 1),
+                    0 2px 4px rgba(0, 53, 95, 0.06),
+                    0 10px 20px -6px rgba(0, 53, 95, 0.16),
+                    0 26px 44px -14px rgba(0, 53, 95, 0.28);
+            }
+        }
+        /* Desktop hero: start the photo below the nav bar (instead of behind it)
+           so the full scene shows without extra zoom. The cards sit at the
+           bottom of the hero. */
+        @media (min-width: 1024px) {
+            #home {
+                justify-content: flex-end;
+                background-color: #ffffff;
+            }
+
+            #home .hero-bg-belgium {
+                top: 80px;
+                /* No extra zoom: the photo just covers the area below the nav. */
+                background-size: cover;
+                background-position: center center;
+            }
+        }
+
     </style>
 </head>
 
@@ -261,11 +499,19 @@
                     </span>
                     <span class="material-symbols-outlined text-[#ff1744] text-lg md:text-2xl"
                         style="font-variation-settings: 'FILL' 0, 'wght' 800;">call</span>
-                    <span class="font-extrabold tracking-tight" style="font-size: calc(1rem + 5pt);">+44 800 229 4751</span>
+                    <span class="font-black tracking-tight text-base whitespace-nowrap md:[font-size:calc(1rem_+_5pt)]">+44 800 229 4751</span>
                 </a>
             </div>
         </div>
     </nav>
+
+    <!-- Mobile Ticker Carousel (End-to-End) -->
+    <div class="lg:hidden w-full overflow-hidden bg-[#b7102a] text-white py-2.5 relative mt-16">
+        <div class="flex whitespace-nowrap animate-marquee text-[12px] font-black uppercase tracking-wide">
+            <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
+            <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
+        </div>
+    </div>
 
     <!-- Hero -->
     <header
@@ -273,191 +519,38 @@
         id="home">
 
         <!-- Background Image with Subtle Blur -->
-        <div class="absolute inset-0 bg-[url('assets/air_ambulance_aircraft_hero_image.png')] bg-cover bg-center parallax-bg scale-110 hero-bg-blur"
+        <div class="absolute inset-0 bg-cover bg-center parallax-bg hero-bg-mobile-top hero-bg-belgium"
+            style="background-image: url('assets/air-ambulance-belgium-brussels-airport-hero.webp');"
             data-alt="dramatic close-up of a long-range medical transport aircraft on the tarmac, ready for emergency air medical dispatch.">
         </div>
 
-        <!-- Dark gradient overlay -->
-        <div class="absolute inset-0 bg-primary/75"></div>
-        <!-- Mobile Ticker Carousel (End-to-End) -->
-        <div class="lg:hidden w-full overflow-hidden bg-[#b7102a] text-white py-2.5 z-20 relative mb-6">
-            <div class="flex whitespace-nowrap animate-marquee text-[12px] font-black uppercase tracking-wide">
-                <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
-                <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
-            </div>
-        </div>
+        <!-- Dark gradient overlay removed for clarity -->
+        <div class="absolute inset-0"></div>
 
-        <!-- SECTION START: Hero 2-Panel Card (Keep structure, background layout, and padding identical) -->
-        <!-- Centered 2-Panel Form Card -->
-        <div class="container mx-auto px-4 md:px-8 relative z-10 w-full">
-            <div
-                class="max-w-4xl mx-auto bg-surface-container-lowest rounded-2xl shadow-[0_40px_80px_rgba(0,53,95,0.40)] overflow-hidden border border-white/10">
-                <div class="grid grid-cols-1 lg:grid-cols-2">
+        <!-- Side-by-Side Floating Cards -->
+        <div class="container mx-auto px-4 md:px-8 relative z-10 w-full max-w-7xl">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-16 pt-2 md:pt-10">
 
-                    <!-- Left Panel: Navy / Info -->
-                    <div
-                        class="bg-primary p-8 md:p-10 text-white hidden lg:flex flex-col justify-start relative overflow-hidden group">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-                        </div>
-                        <div class="relative z-10">
-                            <h1 class="font-headline text-xl font-extrabold leading-tight mb-3">
-                                Air Ambulance in Belgium | 24X7 Medical Evacuation & Repatriation
-                            </h1>
-                            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-                                Global bed-to-bed medical repatriation from anywhere in Belgium, including Brussels, Antwerp, Ghent, Charleroi, Liège, to destinations worldwide. Rapid dispatch with a fully equipped medical crew, providing safe and reliable transfers from Belgium to anywhere in the world.
-                            </p>
-                            <!-- Destinations Grid by Region — 3 columns, no scroll -->
-                            <div class="space-y-2">
-
-                                <!-- Europe & UK -->
-                                <div>
-                                    <a href="#region-europe-uk" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">Europe & UK</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to London</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Paris</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Amsterdam</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Frankfurt</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Berlin</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Madrid</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Rome</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Zurich</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Vienna</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Barcelona</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Lisbon</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-uk" class="hover:text-secondary hover:underline transition-all">Brussels to Copenhagen</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Middle East & GCC -->
-                                <div>
-                                    <a href="#region-middle-east-gcc" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">Middle East & GCC</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east-gcc" class="hover:text-secondary hover:underline transition-all">Brussels to Dubai</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east-gcc" class="hover:text-secondary hover:underline transition-all">Brussels to Abu Dhabi</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east-gcc" class="hover:text-secondary hover:underline transition-all">Brussels to Doha</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east-gcc" class="hover:text-secondary hover:underline transition-all">Brussels to Riyadh</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east-gcc" class="hover:text-secondary hover:underline transition-all">Brussels to Jeddah</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east-gcc" class="hover:text-secondary hover:underline transition-all">Brussels to Istanbul</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east-gcc" class="hover:text-secondary hover:underline transition-all">Brussels to Tel Aviv</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Asia & Subcontinent -->
-                                <div>
-                                    <a href="#region-asia" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">Asia & Subcontinent</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Brussels to New Delhi</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Brussels to Mumbai</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Brussels to Bangkok</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Brussels to Singapore</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Brussels to Manila</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Brussels to Tokyo</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Brussels to Beijing</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- North America -->
-                                <div>
-                                    <a href="#region-north-america" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">North America</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-north-america" class="hover:text-secondary hover:underline transition-all">Brussels to New York</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-north-america" class="hover:text-secondary hover:underline transition-all">Brussels to Toronto</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-north-america" class="hover:text-secondary hover:underline transition-all">Brussels to Chicago</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-north-america" class="hover:text-secondary hover:underline transition-all">Brussels to Washington, DC</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-north-america" class="hover:text-secondary hover:underline transition-all">Brussels to Los Angeles</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-north-america" class="hover:text-secondary hover:underline transition-all">Brussels to Montreal</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-north-america" class="hover:text-secondary hover:underline transition-all">Brussels to Boston</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Africa -->
-                                <div>
-                                    <a href="#region-africa" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">Africa</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Brussels to Johannesburg</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Brussels to Cape Town</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Brussels to Nairobi</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Brussels to Addis Ababa</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Brussels to Cairo</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Brussels to Casablanca</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Brussels to Lagos</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Brussels to Accra</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Australia & Oceania -->
-                                <div>
-                                    <a href="#region-australia-oceania" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">Australia & Oceania</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-australia-oceania" class="hover:text-secondary hover:underline transition-all">Brussels to Sydney</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-australia-oceania" class="hover:text-secondary hover:underline transition-all">Brussels to Melbourne</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-australia-oceania" class="hover:text-secondary hover:underline transition-all">Brussels to Perth</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-australia-oceania" class="hover:text-secondary hover:underline transition-all">Brussels to Brisbane</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Decorative icon -->
-                        <div
-                            class="absolute -bottom-10 -right-10 opacity-10 group-hover:opacity-20 transition-opacity duration-500 group-hover:scale-110 transform">
-                            <span class="material-symbols-outlined text-[200px]">support_agent</span>
-                        </div>
-                    </div>
-
-                    <!-- Right Panel: White / Quote Form -->
-                    <div class="p-5 md:p-10 bg-white">
+                <!-- Left Panel: Hero headline + click-to-call (text directly on the photo) -->
+                <div class="hero-headline w-full lg:w-[55%] lg:self-start lg:pt-4 text-center lg:text-left">
+                    <h1 class="font-headline font-extrabold text-primary leading-[1.05] tracking-tight text-[1.6rem] sm:text-3xl md:text-4xl lg:text-5xl">
+                        Air Ambulance<br> Service in
+                        <span class="block text-secondary text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl mt-1">Belgium</span>
+                    </h1>
+                    <p class="mt-3 md:mt-4 font-headline font-bold text-primary text-sm sm:text-lg md:text-xl leading-snug">
+                        Fast, Safe &amp; Reliable<br> Medical Transfer by Air<br> <span class="lg:text-[0.8em] xl:text-[1em]">ECMO transfer –<br> Seamless transitions for the most critical patients</span>
+                    </p>
+                    <span class="block w-14 md:w-20 h-1 md:h-1.5 bg-secondary mt-3 md:mt-4 mx-auto lg:mx-0" aria-hidden="true"></span>
+                    <a href="tel:+448002294751" onclick="return gtag_report_phone_conversion(this.href);"
+                        aria-label="Request a callback - call toll free +44 800 229 4751" title="Call +44 800 229 4751"
+                        class="mt-3 md:mt-4 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 md:px-7 rounded-[9999px] bg-secondary hover:bg-[#9a0d23] text-white font-headline font-black uppercase tracking-[0.2em] leading-none text-xs sm:text-sm whitespace-nowrap shadow-lg shadow-secondary/30 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+                        <span class="material-symbols-outlined leading-none text-[1.5em] tracking-normal" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">call</span>
+                        <span class="mr-[-0.2em]">Request a Callback</span>
+                    </a>
+                </div>
+                <!-- Right Panel: White / Quote Form -->
+                <div
+                    class="quote-form-mobile p-6 md:p-10 bg-white rounded-3xl shadow-2xl w-full lg:w-[45%] lg:max-w-md">
                         <div class="mb-5 text-center">
                             <h3 class="font-headline text-lg sm:text-xl font-extrabold text-primary mb-1">
                                 Request an Air Ambulance Quote
@@ -551,10 +644,65 @@
                         </form>
                     </div>
 
-                </div>
             </div>
         </div>
     </header>
+
+    <!-- Global Network Section -->
+    <section id="global-network-section" class="py-8 md:py-12 bg-surface-container-low/30 border-y border-outline-variant/5">
+        <div class="container mx-auto px-6 md:px-8">
+            <div class="gn-heading text-center max-w-5xl mx-auto mb-5 md:mb-12 scroll-reveal">
+                <h2 class="font-headline text-xl sm:text-2xl md:text-3xl font-extrabold text-primary mb-1.5 md:mb-3 tracking-tight">Connected
+                    to Leading Hospitals Globally</h2>
+                <p class="text-on-surface-variant font-body text-sm md:text-base leading-relaxed">Trusted by hospitals, healthcare
+                    institutions, corporations, government agencies, and embassies worldwide.</p>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 md:gap-8">
+                <!-- Stat 1 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">apartment</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap"><span
+                            class="stat-number" data-target="17000">0</span>+</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Medical Transfers Coordinated
+                    </p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">handshake</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap"><span
+                            class="stat-number" data-target="100">0</span>+</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Global Hospital & Ground Partners
+                    </p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">support_agent</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap">24X7</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Belgium Command Center
+                    </p>
+                </div>
+
+                <!-- Stat 4 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">public</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap"><span
+                            class="stat-number" data-target="100">0</span>+</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Countries Covered</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Certifications & Trust Section -->
     <section class="py-10 bg-white border-b border-outline-variant/10">
@@ -595,62 +743,6 @@
                     </p>
                 </div>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- Global Network Section -->
-    <section id="global-network-section" class="py-12 bg-surface-container-low/30 border-y border-outline-variant/5">
-        <div class="container mx-auto px-6 md:px-8">
-            <div class="text-center max-w-5xl mx-auto mb-12 scroll-reveal">
-                <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-primary mb-3 tracking-tight">Connected
-                    to Leading Hospitals Globally</h2>
-                <p class="text-on-surface-variant font-body leading-relaxed">Trusted by hospitals, healthcare
-                    institutions, corporations, government agencies, and embassies worldwide.</p>
-            </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-                <!-- Stat 1 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">apartment</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1"><span
-                            class="stat-number" data-target="17000">0</span>+</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Medical Transfers Coordinated
-                    </p>
-                </div>
-
-                <!-- Stat 2 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">handshake</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1"><span
-                            class="stat-number" data-target="100">0</span>+</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Global Hospital & Ground Partners
-                    </p>
-                </div>
-
-                <!-- Stat 3 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">support_agent</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1">24X7</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Belgium Command Center
-                    </p>
-                </div>
-
-                <!-- Stat 4 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">public</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1"><span
-                            class="stat-number" data-target="100">0</span>+</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Countries Covered</p>
-                </div>
             </div>
         </div>
     </section>
@@ -3674,6 +3766,41 @@
             });
         });
 
+
+        // Phones: show the hospital stats section (4 tiles) between the hero photo and the quote form.
+        // Desktop/tablet (and no-JS): it stays directly below the hero.
+        (function () {
+            var sec = document.getElementById('global-network-section');
+            var hero = document.getElementById('home');
+            var form = hero && hero.querySelector('.quote-form-mobile');
+            if (!sec || !hero || !form || !window.matchMedia) return;
+            var mq = window.matchMedia('(max-width: 768px)');
+            var photo = hero.querySelector('.hero-bg-mobile-top');
+            var headline = hero.querySelector('.hero-headline');
+            function fit() {
+                if (photo) photo.style.height = '';
+                if (!mq.matches || !photo) { sec.style.marginTop = ''; return; }
+                if (headline) {
+                    photo.style.height = Math.round(headline.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 20) + 'px';
+                }
+                sec.style.marginTop = '0px';
+                var gap = photo.offsetTop + photo.offsetHeight - (sec.getBoundingClientRect().top - hero.getBoundingClientRect().top);
+                sec.style.marginTop = Math.max(0, Math.round(gap)) + 'px';
+            }
+            function place() {
+                if (mq.matches) {
+                    if (sec.nextElementSibling !== form) form.parentNode.insertBefore(sec, form);
+                } else if (hero.nextElementSibling !== sec) {
+                    hero.insertAdjacentElement('afterend', sec);
+                }
+                fit();
+            }
+            place();
+            if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+            window.addEventListener('resize', fit);
+            window.addEventListener('load', fit);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        })();
 
         // WhatsApp floating button scroll trigger
         document.addEventListener('DOMContentLoaded', function () {
