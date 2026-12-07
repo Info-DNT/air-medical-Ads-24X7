@@ -477,6 +477,58 @@
             }
         }
 
+
+        /* Vietnam content section: pointer spotlight, card hover, numbers, scroll fade-in */
+        .spot::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(183, 16, 42, 0.07), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .spot:hover::before { opacity: 1; }
+        .vn-card {
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .vn-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 0 1px rgba(183, 16, 42, 0.35), 0 24px 44px -20px rgba(0, 49, 95, 0.35);
+        }
+        .vn-num {
+            color: rgba(0, 49, 95, 0.09);
+            transition: color 0.3s ease;
+        }
+        .vn-card:hover .vn-num { color: rgba(183, 16, 42, 0.55); }
+        .vn-icon { transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease; }
+        .vn-card:hover .vn-icon,
+        .vn-panel:hover .vn-icon {
+            background-color: #b7102a;
+            color: #fff;
+            transform: scale(1.06);
+        }
+        .vn-card h3 { transition: color 0.3s ease; }
+        .vn-card:hover h3 { color: #b7102a; }
+        /* Section photo: lifts slightly on hover (no zoom, no crop) */
+        .photo-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+        .photo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 50px -18px rgba(0, 49, 95, 0.35);
+        }
+        /* Blocks fade up as they scroll into view (only once the script has run) */
+        .vn-anim .vn-reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease var(--d, 0ms), transform 0.6s ease var(--d, 0ms);
+        }
+        .vn-anim .vn-reveal.vn-in { opacity: 1; transform: none; }
+        .vn-anim .vn-card.vn-reveal.vn-in { transition: opacity 0.6s ease var(--d, 0ms), transform 0.35s ease, box-shadow 0.35s ease; }
+        .vn-anim .vn-card.vn-reveal.vn-in:hover { transform: translateY(-6px); }
+        @media (prefers-reduced-motion: reduce) {
+            .vn-card, .vn-card:hover, .vn-icon, .photo-card, .photo-card:hover { transition: none; transform: none; }
+            .vn-anim .vn-reveal { opacity: 1; transform: none; transition: none; }
+        }
     </style>
 </head>
 
@@ -561,7 +613,7 @@
                     class="quote-form-mobile p-6 md:p-10 bg-white rounded-3xl shadow-2xl w-full lg:w-[45%] lg:max-w-md">
                         <div class="mb-5 text-center">
                             <h3 class="font-headline text-lg sm:text-xl font-extrabold text-primary mb-1">
-                                Request an Air Ambulance Quote
+                                Get Assistance for Your Patient Transfer
                             </h3>
                             <p class="text-slate-500 text-[10px] sm:text-[11px] font-semibold leading-normal">
                                 No obligation &bull; Confidential assessment &bull; Response within 30 minutes
@@ -835,33 +887,150 @@
         </div>
     </section>
 
-    <!-- Air Ambulance Services in Vietnam Section -->
-    <section class="py-16 bg-white border-b border-outline-variant/10 relative overflow-hidden">
-        <div class="container mx-auto px-4 md:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 items-center w-full">
-                <!-- Text Content -->
-                <div class="scroll-reveal-left">
-                    <span class="text-xs font-black uppercase tracking-widest text-secondary mb-2 block">24X7 Vietnam Medical Flights</span>
-                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-4 tracking-tighter">
-                        Air Ambulance Services in Vietnam
+    <!-- Air Ambulance in Vietnam Section (page H1 + client content) -->
+    <section id="vietnam-air-ambulance" class="py-16 md:py-24 bg-white border-b border-outline-variant/10 relative overflow-hidden">
+        <div class="container mx-auto px-4 md:px-8 relative z-10 max-w-7xl">
+
+            <!-- Intro: heading across the top, then paragraphs + photo side by side (photo centred on the paragraphs) -->
+            <div class="vn-reveal max-w-4xl">
+                <span class="text-xs font-black uppercase tracking-widest text-secondary mb-3 block">24X7 Vietnam Medical Flights</span>
+                <h1 class="font-headline text-3xl md:text-4xl xl:text-[2.6rem] font-extrabold text-primary leading-[1.12] tracking-tight">
+                    Air Ambulance in Vietnam – 24X7 Medical Evacuation &amp; International Patient Transfers
+                </h1>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full mt-8">
+                <div class="vn-reveal lg:col-span-6">
+                    <div class="text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed space-y-5">
+                        <p class="pl-5 border-l-4 border-secondary text-primary font-semibold">
+                            Air Medical 24X7 coordinates air ambulance services across Vietnam, including Ho Chi Minh City, Hanoi, Da Nang, Hue, and other locations. We assist families with arranging medical transportation within Vietnam and to international destinations, depending on the patient's condition and travel requirements.
+                        </p>
+                        <p>
+                            Some patients may require a dedicated air ambulance with an intensive care team, while others may be able to travel on a commercial flight with a medical escort. For patients who cannot sit upright, a commercial airline stretcher may also be considered, subject to medical assessment and airline approval.
+                        </p>
+                        <p>
+                            Our team reviews the patient's medical reports and coordinates with the treating doctors to identify the most suitable travel arrangement.
+                        </p>
+                    </div>
+                </div>
+                <div class="vn-reveal lg:col-span-6" style="--d: 120ms">
+                    <div class="photo-card aspect-video bg-primary rounded-2xl overflow-hidden shadow-xl w-full ring-1 ring-outline-variant/10">
+                        <img class="w-full h-full object-cover object-center"
+                            src="assets/air-ambulance-vietnam-medical-evacuation-jet.webp"
+                            alt="Air ambulance jet with medical crew transferring a patient on a stretcher in Vietnam" width="1600" height="900" loading="lazy" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Air Ambulance Coverage Across Vietnam -->
+            <div class="vn-reveal vn-panel spot relative overflow-hidden mt-16 md:mt-24 p-6 md:p-10 lg:p-12 rounded-3xl bg-surface-container-low/70 ring-1 ring-outline-variant/10">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="vn-icon shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white text-secondary shadow-sm flex items-center justify-center" aria-hidden="true">
+                        <span class="material-symbols-outlined text-2xl md:text-3xl">map</span>
+                    </span>
+                    <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-primary tracking-tight">
+                        Air Ambulance Coverage Across Vietnam
                     </h2>
-                    <p class="text-on-surface-variant font-body text-sm leading-relaxed mb-6">
-                        Whether a patient is a local resident, an expatriate, a visitor, or a tourist requiring medical evacuation or repatriation, Air Medical 24X7 coordinates the entire transfer from the hospital, residence, or hotel to the receiving facility. Depending on the patient's medical condition, we can arrange domestic or international ground ambulance transportation, commercial airline stretcher services, medical escort on a commercial flight, or a dedicated ICU air ambulance.
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-0 text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed">
+                    <p class="md:pr-10">
+                        Air Medical 24X7 assists with medical transfers from major cities and other locations across Vietnam. Arrangements depend on the patient's current location, airport access, medical condition, and intended destination.
                     </p>
+                    <p class="pt-5 md:pt-0 md:pl-10 border-t md:border-t-0 md:border-l border-outline-variant/30">
+                        Our team coordinates the necessary flight arrangements, ground ambulances, and hospital communication to support transfers from the current hospital to the receiving medical facility.
+                    </p>
+                </div>
+            </div>
+
+            <!-- International Air Ambulance Services from Vietnam -->
+            <div class="mt-16 md:mt-24">
+                <div class="vn-reveal max-w-3xl mx-auto text-center">
+                    <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-primary mb-4 tracking-tight">
+                        International Air Ambulance Services from Vietnam
+                    </h2>
+                    <p class="text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed">
+                        Patients who need treatment abroad or wish to return to their home country may require specialized medical transportation. The choice of travel depends on their ability to sit or lie down, oxygen requirements, medical condition, and level of supervision needed during the flight.
+                    </p>
+                    <p class="mt-6 font-headline font-bold text-primary text-sm md:text-base">
+                        <span class="material-symbols-outlined text-secondary text-xl align-[-5px] mr-1" aria-hidden="true">check_circle</span>Air Medical 24X7 coordinates the following services:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-6 mt-10">
+                    <div class="vn-reveal vn-card spot relative overflow-hidden lg:col-span-2 p-6 md:p-7 rounded-2xl bg-white ring-1 ring-outline-variant/20 shadow-sm">
+                        <span class="vn-num absolute top-5 right-6 font-headline font-black text-2xl" aria-hidden="true">01</span>
+                        <span class="vn-icon w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center mb-5" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">flight</span>
+                        </span>
+                        <h3 class="font-headline font-bold text-primary text-lg mb-2">Private Air Ambulance</h3>
+                        <p class="text-on-surface-variant font-body text-sm leading-relaxed">ICU-equipped aircraft for patients requiring advanced medical care and continuous monitoring during the flight.</p>
+                    </div>
+                    <div class="vn-reveal vn-card spot relative overflow-hidden lg:col-span-2 p-6 md:p-7 rounded-2xl bg-white ring-1 ring-outline-variant/20 shadow-sm" style="--d: 80ms">
+                        <span class="vn-num absolute top-5 right-6 font-headline font-black text-2xl" aria-hidden="true">02</span>
+                        <span class="vn-icon w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center mb-5" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">airline_seat_flat</span>
+                        </span>
+                        <h3 class="font-headline font-bold text-primary text-lg mb-2">Commercial Airline Stretcher</h3>
+                        <p class="text-on-surface-variant font-body text-sm leading-relaxed">Stretcher arrangements for patients who cannot travel in a regular passenger seat, subject to airline approval.</p>
+                    </div>
+                    <div class="vn-reveal vn-card spot relative overflow-hidden lg:col-span-2 p-6 md:p-7 rounded-2xl bg-white ring-1 ring-outline-variant/20 shadow-sm" style="--d: 160ms">
+                        <span class="vn-num absolute top-5 right-6 font-headline font-black text-2xl" aria-hidden="true">03</span>
+                        <span class="vn-icon w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center mb-5" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">medical_services</span>
+                        </span>
+                        <h3 class="font-headline font-bold text-primary text-lg mb-2">Medical Escort Services</h3>
+                        <p class="text-on-surface-variant font-body text-sm leading-relaxed">Doctor or nurse escorts for patients who can travel on a commercial flight but need medical assistance.</p>
+                    </div>
+                    <div class="vn-reveal vn-card spot relative overflow-hidden lg:col-span-2 lg:col-start-2 p-6 md:p-7 rounded-2xl bg-white ring-1 ring-outline-variant/20 shadow-sm" style="--d: 80ms">
+                        <span class="vn-num absolute top-5 right-6 font-headline font-black text-2xl" aria-hidden="true">04</span>
+                        <span class="vn-icon w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center mb-5" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">local_hospital</span>
+                        </span>
+                        <h3 class="font-headline font-bold text-primary text-lg mb-2">Bed-to-Bed Patient Transfers</h3>
+                        <p class="text-on-surface-variant font-body text-sm leading-relaxed">Coordination of ground and air transportation between the departure and receiving hospitals.</p>
+                    </div>
+                    <div class="vn-reveal vn-card spot relative overflow-hidden lg:col-span-2 sm:col-span-2 p-6 md:p-7 rounded-2xl bg-white ring-1 ring-outline-variant/20 shadow-sm" style="--d: 160ms">
+                        <span class="vn-num absolute top-5 right-6 font-headline font-black text-2xl" aria-hidden="true">05</span>
+                        <span class="vn-icon w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center mb-5" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">home_health</span>
+                        </span>
+                        <h3 class="font-headline font-bold text-primary text-lg mb-2">International Medical Repatriation</h3>
+                        <p class="text-on-surface-variant font-body text-sm leading-relaxed">Arrangements for patients returning to their home country for further treatment or recovery.</p>
+                    </div>
+                </div>
+
+                <div class="vn-reveal mt-10 text-center">
+                    <p class="inline-block max-w-3xl px-5 py-3 rounded-2xl bg-surface-container-low/80 text-on-surface-variant font-body text-sm leading-relaxed">
+                        <span class="material-symbols-outlined text-secondary text-lg align-[-4px] mr-1" aria-hidden="true">info</span>Each case is reviewed individually to determine the appropriate transportation option and level of medical support required.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Request an Air Ambulance in Vietnam -->
+            <div class="vn-reveal mt-16 md:mt-24 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:gap-12 items-center p-7 md:p-10 lg:p-12 rounded-3xl bg-primary text-white shadow-2xl shadow-primary/20">
+                <div>
+                    <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-white mb-4 tracking-tight">
+                        Request an Air Ambulance in Vietnam
+                    </h2>
+                    <div class="max-w-2xl text-white/80 font-body text-[15px] md:text-base leading-relaxed space-y-3">
+                        <p>
+                            If you need an air ambulance in Vietnam for a family member or patient, Air Medical 24X7 can assist with the arrangements.
+                        </p>
+                        <p>
+                            Send the patient's latest medical report, current location, and intended destination to our Global Command Center. Our team will review the details and provide a suitable transportation option and quotation.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row lg:flex-col gap-3 lg:pl-12 lg:border-l lg:border-white/15">
                     <a href="#home"
-                        class="inline-flex items-center gap-2 px-6 py-3.5 bg-secondary hover:bg-primary text-white font-headline text-xs font-black uppercase tracking-widest rounded-lg transition-all duration-300 shadow-md hover:shadow-lg">
+                        class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-secondary hover:bg-white hover:text-primary text-white font-headline text-xs font-black uppercase tracking-widest rounded-xl transition-all duration-300 shadow-lg shadow-black/20 hover:-translate-y-0.5">
                         REQUEST A QUOTE FOR VIETNAM AIR AMBULANCE
                         <span class="material-symbols-outlined text-sm">arrow_forward</span>
                     </a>
-                </div>
-                <!-- Image Content -->
-                <div class="scroll-reveal-right">
-                    <div
-                        class="aspect-[4/3] bg-primary rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-700 group max-w-xl mx-auto lg:mx-0 border border-outline-variant/10">
-                        <img class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                            src="assets/Air ambulance 24X7.jpeg"
-                            alt="Air Ambulance Services in Vietnam" />
-                    </div>
+                    <a href="tel:+8412032123" onclick="return gtag_report_phone_conversion(this.href);"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-4 ring-1 ring-white/30 hover:ring-white hover:bg-white/10 text-white font-headline text-sm font-black tracking-wider rounded-xl transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="material-symbols-outlined text-base">call</span>
+                        +84 1203 2123
+                    </a>
                 </div>
             </div>
         </div>
@@ -4364,6 +4533,33 @@
             window.addEventListener('resize', fit);
             window.addEventListener('load', fit);
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        })();
+
+        // Pointer spotlight on the Vietnam service cards
+        document.querySelectorAll('.spot').forEach(function (el) {
+            el.addEventListener('mousemove', function (e) {
+                var r = el.getBoundingClientRect();
+                el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+                el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+            });
+        });
+
+        // Vietnam section: fade blocks up as they scroll into view
+        (function () {
+            var sec = document.getElementById('vietnam-air-ambulance');
+            if (!sec || !('IntersectionObserver' in window) ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var items = sec.querySelectorAll('.vn-reveal');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) { en.target.classList.add('vn-in'); io.unobserve(en.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            items.forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('vn-in');
+                io.observe(el);
+            });
+            sec.classList.add('vn-anim');
         })();
 
         // WhatsApp floating button scroll trigger
