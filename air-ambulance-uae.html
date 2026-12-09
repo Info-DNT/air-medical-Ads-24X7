@@ -255,6 +255,376 @@
         .route-card { animation: route-in 0.35s ease both; }
         @keyframes route-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .route-card { animation: none; } }
+        /* Emergency call banner: only the red background should blink, the
+           white text stays fully solid. The background lives on a ::before
+           layer so its opacity animates independently of the text. */
+        .call-banner-blink-bg {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .call-banner-blink-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            border-radius: inherit;
+            background-color: #b7102a;
+            opacity: 0.95;
+            animation: call-banner-blink 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .call-banner-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Soft white haze behind the hero headline (text on the photo):
+           strongest behind the words, fading smoothly into the photo to the
+           right and at the top/bottom, with only a very light blur. */
+        @media (min-width: 769px) {
+            .hero-headline {
+                position: relative;
+                isolation: isolate;
+            }
+
+            .hero-headline::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                pointer-events: none;
+                -webkit-backdrop-filter: blur(2px);
+                backdrop-filter: blur(2px);
+                /* tablet: headline is centred, so the haze is centred too */
+                inset: -3rem -2rem;
+                background: radial-gradient(ellipse 55% 55% at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0) 100%);
+                -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 40%, transparent 100%);
+                mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 40%, transparent 100%);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            /* desktop: headline is on the left, so the haze runs in from the
+               left edge of the screen and fades out to the right */
+            .hero-headline::before {
+                inset: -6rem -6rem -6rem -50vw;
+                /* lighter wash and no blur, so the photo stays clear */
+                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.74) calc(100% - 12rem), rgba(255, 255, 255, 0.32) calc(100% - 5rem), rgba(255, 255, 255, 0) 100%);
+                -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 13rem), transparent 100%), linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 13rem), transparent 100%), linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+                mask-composite: intersect;
+            }
+
+            /* soft white glow around the hero text so it stays clear on a busy photo */
+            #home .hero-headline h2,
+            #home .hero-headline p {
+                text-shadow: 0 0 2px rgba(255, 255, 255, 0.9), 0 0 14px rgba(255, 255, 255, 0.85);
+            }
+        }
+
+        @keyframes call-banner-blink {
+            50% {
+                opacity: 0.35;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #home {
+                min-height: 0;
+                /* the hero already starts below the nav + ticker on phones, so only a
+                   small top padding is needed (text starts near the top of the photo) */
+                padding-top: 1rem;
+                /* same light grey as the stats tiles section, so the tiles and the
+                   quote form below the photo sit on one continuous background */
+                background-color: #f8f9fa;
+            }
+
+            #home .hero-bg-mobile-top {
+                bottom: auto;
+                height: 300px;
+                background-position: top center;
+                transform: scale(1);
+            }
+
+            /* Phones: headline on the photo (left), crew visible on the right.
+               The photo is taller here so text and scene both fit. */
+            #home .hero-bg-mobile-top.hero-bg-uae {
+                height: clamp(380px, 112vw, 470px);
+            }
+
+            #home .hero-headline {
+                align-self: flex-start;
+                width: 66%;
+                max-width: 24rem;
+                text-align: left;
+                position: relative;
+                isolation: isolate;
+                padding-top: 0;
+            }
+
+            #home .hero-headline > span {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            #home .hero-headline h2 {
+                font-size: clamp(1.35rem, 6.4vw, 2.3rem);
+            }
+
+            /* country name stays on one line: sized to the screen width */
+            #home .hero-headline h2 > span {
+                font-size: clamp(1.1rem, calc((100vw - 2.5rem) / 10.5), 2.8rem);
+                /* firmer white halo so the name stays readable where it runs onto the photo */
+                text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 8px #fff, 0 0 14px rgba(255, 255, 255, 0.95);
+            }
+
+            #home .hero-headline p {
+                font-size: clamp(0.8rem, 3.6vw, 1.15rem);
+            }
+
+            #home .hero-headline a {
+                padding: 0.7rem 1.1rem;
+                gap: 0.45rem;
+                font-size: clamp(0.75rem, 3.3vw, 0.9rem);
+                letter-spacing: 0.02em;
+            }
+
+            /* soft white wash behind the text, built like the desktop one: fades to
+               the right and at the top/bottom. The blur is smaller because the
+               photo is drawn much smaller on a phone. */
+            #home .hero-headline::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                pointer-events: none;
+                inset: -3rem -5rem -3rem -1rem;
+                /* stays strong across the full width of the text lines (they
+                   run over the bright jet), then fades into the photo */
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.82) 62%, rgba(255, 255, 255, 0.5) 80%, rgba(255, 255, 255, 0) 98%);
+                -webkit-backdrop-filter: blur(0.5px);
+                backdrop-filter: blur(0.5px);
+                -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 74%, transparent 98%), linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(90deg, #000 0%, #000 74%, transparent 98%), linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+                mask-composite: intersect;
+            }
+
+            /* soft white glow around the hero text (same as desktop) so the
+               lines stay crisp over the busy photo */
+            #home .hero-headline h2,
+            #home .hero-headline p {
+                text-shadow: 0 0 2px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.9);
+            }
+
+            /* hero photo: keep the crew and stretcher in view */
+            #home .hero-bg-mobile-top.hero-bg-uae {
+                background-position: right bottom;
+            }
+
+            #home .call-banner-mobile {
+                width: fit-content;
+                max-width: 92%;
+                margin: 0 auto;
+                padding: 0.6rem 1.1rem;
+                border-radius: 0.75rem;
+            }
+
+            #home .call-banner-mobile h2,
+            #home .call-banner-mobile p {
+                display: block;
+                font-size: 1rem;
+                line-height: 1.4;
+                margin: 0;
+            }
+
+            #home .call-banner-mobile p {
+                margin-top: 0.25rem;
+            }
+
+            #home .call-banner-mobile .material-symbols-outlined {
+                font-size: 1rem;
+                vertical-align: -2px;
+            }
+
+            #home .call-banner-mobile br {
+                display: none;
+            }
+
+            #home .quote-form-mobile {
+                margin-top: 7rem;
+            }
+
+            /* Phones: the hospital stats section (4 tiles) is moved
+               (by the script at the end of the page) between the hero photo and the
+               quote form. It starts where the photo ends and runs edge to edge. */
+            #home #global-network-section {
+                /* full width; the top margin is set by the script so the section
+                   starts exactly where the photo ends */
+                margin: 6.375rem calc(50% - 50vw) 0;
+                width: 100vw;
+                padding: 1.25rem 0;
+                background-color: #f8f9fa;
+                border: 0;
+            }
+
+            #home #global-network-section .container {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            /* same 1.25rem gap below the tiles as above them (cancels the 1rem flex gap) */
+            #home #global-network-section ~ .quote-form-mobile {
+                margin-top: -1rem;
+            }
+
+            /* Quote form on the light background: raised 3D card with a soft, blended edge */
+            #home .quote-form-mobile {
+                background-image: linear-gradient(180deg, #ffffff 0%, #ffffff 70%, #f9fbfd 100%);
+                border: 1px solid rgba(0, 53, 95, 0.08);
+                box-shadow:
+                    0 0 0 6px rgba(0, 53, 95, 0.035),
+                    inset 0 1px 0 rgba(255, 255, 255, 1),
+                    0 2px 4px rgba(0, 53, 95, 0.06),
+                    0 10px 20px -6px rgba(0, 53, 95, 0.16),
+                    0 26px 44px -14px rgba(0, 53, 95, 0.28);
+            }
+        }
+        /* Desktop hero: start the photo below the nav bar (instead of behind it)
+           so the full scene shows without extra zoom. The cards sit at the
+           bottom of the hero. */
+        @media (min-width: 1024px) {
+            #home {
+                justify-content: flex-end;
+                background-color: #ffffff;
+            }
+
+            #home .hero-bg-uae {
+                top: 80px;
+                /* No extra zoom: the photo just covers the area below the nav. */
+                background-size: cover;
+                background-position: center center;
+            }
+        }
+
+        /* UAE content section: pointer spotlight, card hover, numbers, scroll fade-in */
+        .spot::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(183, 16, 42, 0.07), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .spot:hover::before { opacity: 1; }
+        .ae-card {
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .ae-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 0 1px rgba(183, 16, 42, 0.35), 0 24px 44px -20px rgba(0, 49, 95, 0.35);
+        }
+        .ae-num {
+            color: rgba(0, 49, 95, 0.09);
+            transition: color 0.3s ease;
+        }
+        .ae-card:hover .ae-num { color: rgba(183, 16, 42, 0.55); }
+        .ae-icon { transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease; }
+        .ae-card:hover .ae-icon,
+        .ae-panel:hover .ae-icon {
+            background-color: #b7102a;
+            color: #fff;
+            transform: scale(1.06);
+        }
+        .ae-card h3 { transition: color 0.3s ease; }
+        .ae-card:hover h3 { color: #b7102a; }
+        /* Section photo: lifts slightly on hover (no zoom, no crop) */
+        .photo-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+        .photo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 50px -18px rgba(0, 49, 95, 0.35);
+        }
+        /* Blocks fade up as they scroll into view (only once the script has run) */
+        .ae-anim .ae-reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease var(--d, 0ms), transform 0.6s ease var(--d, 0ms);
+        }
+        .ae-anim .ae-reveal.ae-in { opacity: 1; transform: none; }
+        .ae-anim .ae-card.ae-reveal.ae-in { transition: opacity 0.6s ease var(--d, 0ms), transform 0.35s ease, box-shadow 0.35s ease; }
+        .ae-anim .ae-card.ae-reveal.ae-in:hover { transform: translateY(-6px); }
+        @media (prefers-reduced-motion: reduce) {
+            .ae-card, .ae-card:hover, .ae-icon, .photo-card, .photo-card:hover { transition: none; transform: none; }
+            .ae-anim .ae-reveal { opacity: 1; transform: none; transition: none; }
+        }
+        /* UAE routes: accordion on mobile, tabs on desktop */
+        .ae-tabs > h3 + .ae-tabpanel { margin-top: 0.5rem; }
+        .ae-tabs > * + h3 { margin-top: 0.75rem; }
+        .ae-tab {
+            display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left;
+            padding: 1rem 1.15rem; border-radius: 1rem; background: #fff; color: #00315f;
+            box-shadow: 0 0 0 1px rgba(0, 49, 95, 0.12), 0 1px 2px rgba(0, 49, 95, 0.05);
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+        }
+        .ae-tab:hover { box-shadow: 0 0 0 1px rgba(183, 16, 42, 0.4), 0 14px 30px -18px rgba(0, 49, 95, 0.35); }
+        .ae-tab:focus-visible { outline: 3px solid rgba(183, 16, 42, 0.45); outline-offset: 2px; }
+        .ae-tab-icon {
+            flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(183, 16, 42, 0.1); color: #b7102a;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .ae-tab-text { display: flex; flex-direction: column; min-width: 0; }
+        .ae-tab-num { font-family: inherit; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.15em; color: rgba(0, 49, 95, 0.45); transition: color 0.3s ease; }
+        .ae-tab-title { font-weight: 700; font-size: 1rem; line-height: 1.3; }
+        .ae-chev { margin-left: auto; flex-shrink: 0; color: rgba(0, 49, 95, 0.5); transition: transform 0.3s ease, color 0.3s ease; }
+        .ae-tab[aria-expanded="true"] { background: #00315f; color: #fff; box-shadow: 0 18px 36px -20px rgba(0, 49, 95, 0.6); }
+        .ae-tab[aria-expanded="true"] .ae-tab-icon { background: #b7102a; color: #fff; }
+        .ae-tab[aria-expanded="true"] .ae-tab-num { color: rgba(255, 255, 255, 0.6); }
+        .ae-tab[aria-expanded="true"] .ae-chev { color: #fff; transform: rotate(180deg); }
+        .ae-tabpanel {
+            position: relative; overflow: hidden; padding: 1.5rem; border-radius: 1rem; background: #fff;
+            box-shadow: 0 0 0 1px rgba(0, 49, 95, 0.1);
+        }
+        .ae-tabpanel:not([hidden]) { animation: aePanelIn 0.35s ease; }
+        @keyframes aePanelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .ae-panel-head { margin-bottom: 1rem; }
+        .ae-route {
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem; border-radius: 9999px;
+            background: rgba(0, 49, 95, 0.06); color: #00315f; font-size: 0.7rem; font-weight: 900;
+            letter-spacing: 0.12em; text-transform: uppercase;
+        }
+        .ae-route .material-symbols-outlined { font-size: 1rem; color: #b7102a; transform: rotate(90deg); }
+        .ae-city { font-weight: 600; color: #00315f; transition: color 0.2s ease; }
+        .ae-city:hover { color: #b7102a; }
+        @media (min-width: 1024px) {
+            .ae-tabs.ae-tabs-on {
+                display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+                column-gap: 2rem; row-gap: 0.75rem; align-items: start;
+            }
+            .ae-tabs.ae-tabs-on > * { margin-top: 0; }
+            .ae-tabs.ae-tabs-on > h3 { grid-column: 1; }
+            .ae-tabs.ae-tabs-on > h3:nth-of-type(1) { grid-row: 1; }
+            .ae-tabs.ae-tabs-on > h3:nth-of-type(2) { grid-row: 2; }
+            .ae-tabs.ae-tabs-on > h3:nth-of-type(3) { grid-row: 3; }
+            .ae-tabs.ae-tabs-on > h3:nth-of-type(4) { grid-row: 4; }
+            .ae-tabs.ae-tabs-on > .ae-tabpanel { grid-column: 2; grid-row: 1 / span 4; align-self: stretch; padding: 2.25rem 2.5rem; border-radius: 1.5rem; }
+            .ae-tab { padding: 1.1rem 1.25rem; }
+            .ae-tab:hover { transform: translateX(4px); }
+            .ae-chev, .ae-tab[aria-expanded="true"] .ae-chev { transform: rotate(-90deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ae-tab, .ae-tab:hover, .ae-tab[aria-expanded="true"] { transition: none; transform: none; }
+            .ae-tabpanel:not([hidden]) { animation: none; }
+        }
+        /* Dubai to India: 4:3 photo sized to the height of the paragraphs beside it */
+        #ae-india-row { --india-img: 27rem; }
+        @media (min-width: 1280px) { #ae-india-row { --india-img: 23rem; } }
+        @media (min-width: 1536px) { #ae-india-row { --india-img: 19.5rem; } }
     </style>
 </head>
 
@@ -284,11 +654,19 @@
                     <span class="font-extrabold tracking-tight text-sm md:text-xl whitespace-nowrap">Toll Free</span>
                     <span class="material-symbols-outlined text-[#ff1744] text-lg md:text-2xl"
                         style="font-variation-settings: 'FILL' 0, 'wght' 800;">call</span>
-                    <span class="font-extrabold tracking-tight" style="font-size: calc(1rem + 5pt);">+971 800 016 0098</span>
+                    <span class="font-black tracking-tight text-base whitespace-nowrap md:[font-size:calc(1rem_+_5pt)]">+971 800 016 0098</span>
                 </a>
             </div>
         </div>
     </nav>
+
+    <!-- Mobile Ticker Carousel (End-to-End) -->
+    <div class="lg:hidden w-full overflow-hidden bg-[#b7102a] text-white py-2.5 relative mt-16">
+        <div class="flex whitespace-nowrap animate-marquee text-[12px] font-black uppercase tracking-wide">
+            <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
+            <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
+        </div>
+    </div>
 
     <!-- Hero -->
     <header
@@ -296,419 +674,41 @@
         id="home">
 
         <!-- Background Image with Subtle Blur -->
-        <div class="absolute inset-0 bg-[url('assets/dubai_airport_air_ambulance_transfer.jpg')] bg-cover bg-center parallax-bg scale-110 hero-bg-blur"
+        <div class="absolute inset-0 bg-cover bg-center parallax-bg hero-bg-mobile-top hero-bg-uae"
+            style="background-image: url('assets/air-ambulance-uae-dubai-airport-stretcher-hero.webp');"
             data-alt="Air Medical 24X7 medical team transferring a patient to an ICU air ambulance at Dubai International Airport UAE.">
         </div>
 
-        <!-- Dark gradient overlay -->
-        <div class="absolute inset-0 bg-primary/75"></div>
+        <!-- Dark gradient overlay removed for clarity -->
+        <div class="absolute inset-0"></div>
 
-<!-- Mobile Ticker Carousel (End-to-End) -->
-<div class="lg:hidden w-full overflow-hidden bg-[#b7102a] text-white py-2.5 z-20 relative mb-6">
-    <div class="flex whitespace-nowrap animate-marquee text-[12px] font-black uppercase tracking-wide">
-        <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
-        <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
-    </div>
-</div>
+        <!-- Side-by-Side Floating Cards -->
+        <div class="container mx-auto px-4 md:px-8 relative z-10 w-full max-w-7xl">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-16 pt-2 md:pt-10">
 
-        <!-- Centered 2-Panel Form Card -->
-        <div class="container mx-auto px-4 md:px-8 relative z-10 w-full">
-
-            <div
-                class="max-w-4xl mx-auto bg-surface-container-lowest rounded-2xl shadow-[0_40px_80px_rgba(0,53,95,0.40)] overflow-hidden border border-white/10">
-                <div class="grid grid-cols-1 lg:grid-cols-2">
-
-                    <!-- Left Panel: Navy / Info -->
-                    <div
-                        class="bg-primary p-8 md:p-10 text-white hidden lg:flex flex-col justify-start relative overflow-hidden group">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-                        </div>
-                        <div class="relative z-10">
-                            <h1 class="font-headline text-xl font-extrabold leading-tight mb-2">
-                                Air Ambulance in UAE | 24X7 Medical Evacuation &amp; Repatriation
-                            </h1>
-                            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-    24X7 air ambulance, medical evacuation, and bed-to-bed medical repatriation services from the UAE to destinations worldwide. With rapid coordination, experienced medical crews, and fully equipped transport options, we provide safe and reliable patient transfers from Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain to destinations across Asia, Europe, the Middle East, Africa, North America, and beyond.
-</p>
-
-                            <!-- Destinations Grid by Region — 3 columns, no scroll -->
-                            <div class="space-y-2">
-
-                                <!-- Asia & Subcontinent -->
-                                <div>
-                                    <a href="#region-asia"
-                                        class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">
-                                        Asia &amp; Subcontinent</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                India</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Bangladesh</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to Sri
-                                                Lanka</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Pakistan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Nepal</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Philippines</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Indonesia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Thailand</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Malaysia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Japan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to South
-                                                Korea</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Singapore</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Vietnam</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Myanmar</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Taiwan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                China</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Cambodia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-asia"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Maldives</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Middle East & Central Asia -->
-                                <div>
-                                    <a href="#region-middle-east"
-                                        class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">
-                                        Middle East &amp; Central Asia</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to Saudi
-                                                Arabia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Lebanon</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Kyrgyzstan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Oman</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Jordan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Tajikistan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Qatar</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Iraq</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Azerbaijan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Kuwait</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Uzbekistan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Armenia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Bahrain</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Kazakhstan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Georgia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Egypt</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Sudan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-middle-east"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Iran</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Europe, UK & USA -->
-                                <div>
-                                    <a href="#region-europe-usa"
-                                        class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">
-                                        USA, CANADA, Europe &amp; UK</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                UK</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Switzerland</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Italy</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Germany</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                France</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Spain</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                USA</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Netherlands</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Russia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Norway</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Ireland</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Ukraine</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Canada</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Denmark</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-europe-usa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Portugal</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Oceania -->
-                                <div>
-                                    <a href="#region-oceania"
-                                        class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">
-                                        Oceania</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-oceania"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Australia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-oceania"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to New
-                                                Zealand</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Africa -->
-                                <div>
-                                    <a href="#region-africa"
-                                        class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">
-                                        Africa</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-africa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Ethiopia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-africa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Ghana</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-africa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Rwanda</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-africa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Kenya</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-africa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Tanzania</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-africa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to South
-                                                Africa</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-africa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Nigeria</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-africa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Uganda</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a
-                                                href="#region-africa"
-                                                class="hover:text-secondary hover:underline transition-all">UAE to
-                                                Cameroon</a></li>
-                                    </ul>
-                                </div>
-
-                            </div>
-                        </div>
-                        <!-- Decorative icon -->
-                        <div
-                            class="absolute -bottom-10 -right-10 opacity-10 group-hover:opacity-20 transition-opacity duration-500 group-hover:scale-110 transform">
-                            <span class="material-symbols-outlined text-[200px]">support_agent</span>
-                        </div>
-                    </div>
-
-                    <!-- Right Panel: White / Quote Form -->
-                    <div class="p-5 md:p-10 bg-white">
+                <!-- Left Panel: Hero headline + click-to-call (text directly on the photo) -->
+                <div class="hero-headline w-full lg:w-[55%] lg:self-start lg:pt-4 text-center lg:text-left">
+                    <h2 class="font-headline font-extrabold text-primary leading-[1.05] tracking-tight text-[1.6rem] sm:text-3xl md:text-4xl lg:text-5xl">
+                        Air Ambulance<br> Service in
+                        <span class="block text-secondary whitespace-nowrap text-[2rem] sm:text-4xl md:text-5xl lg:text-[clamp(2.25rem,3.8vw,3.25rem)] mt-1">United Arab Emirates</span>
+                    </h2>
+                    <p class="mt-3 md:mt-4 font-headline font-bold text-primary text-sm sm:text-lg md:text-xl leading-snug">
+                        Fast, Safe &amp; Reliable<br> Medical Transfer by Air<br> <span id="hero-line3" class="whitespace-nowrap">Rapid Response. Lifesaving Reach.</span>
+                    </p>
+                    <span class="block w-14 md:w-20 h-1 md:h-1.5 bg-secondary mt-3 md:mt-4 mx-auto lg:mx-0" aria-hidden="true"></span>
+                    <a href="tel:+9718000160098" onclick="return gtag_report_phone_conversion(this.href);"
+                        aria-label="Emergency helpline number - call toll free +971 800 016 0098" title="Call +971 800 016 0098"
+                        class="mt-3 md:mt-4 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 md:px-7 rounded-[9999px] bg-secondary hover:bg-[#9a0d23] text-white font-headline font-extrabold tracking-[0.02em] leading-none text-sm sm:text-base whitespace-nowrap shadow-lg shadow-secondary/30 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+                        <span class="material-symbols-outlined leading-none text-[1.5em] tracking-normal" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">call</span>
+                        <span>Emergency Helpline Number</span>
+                    </a>
+                </div>
+                <!-- Right Panel: White / Quote Form -->
+                <div
+                    class="quote-form-mobile p-6 md:p-10 bg-white rounded-3xl shadow-2xl w-full lg:w-[45%] lg:max-w-md">
                         <div class="mb-5 text-center">
                             <h3 class="font-headline text-lg sm:text-xl font-extrabold text-primary mb-1">
-                                Request an Air Ambulance Quote
+                                Get Assistance for Your Patient Transfer
                             </h3>
                             <p class="text-slate-500 text-[10px] sm:text-[11px] font-semibold leading-normal">
                                 No obligation &bull; Confidential assessment &bull; Response within 30 minutes
@@ -800,10 +800,84 @@
                         </form>
                     </div>
 
-                </div>
             </div>
         </div>
     </header>
+
+    <!-- Global Network Section -->
+    <section id="global-network-section" class="py-8 md:py-12 bg-surface-container-low/30 border-y border-outline-variant/5">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="gn-heading text-center max-w-5xl mx-auto mb-5 md:mb-12 scroll-reveal">
+                <h2 class="font-headline text-xl sm:text-2xl md:text-3xl font-extrabold text-primary mb-1.5 md:mb-3 tracking-tight">Connected
+                    to Leading Hospitals Globally</h2>
+                <p class="text-on-surface-variant font-body text-sm md:text-base leading-relaxed">Trusted by hospitals, healthcare
+                    institutions, corporations, government agencies, and embassies worldwide.</p>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 md:gap-8">
+                <!-- Stat 1 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">apartment</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap"><span
+                            class="stat-number" data-target="17000">0</span>+</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Medical Transfers
+                        Coordinated
+                    </p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">handshake</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap"><span
+                            class="stat-number" data-target="100">0</span>+</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Global Hospital &
+                        Ground Partners
+                    </p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">support_agent</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap">24X7</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">UAE Command Center
+                    </p>
+                </div>
+
+                <!-- Stat 4 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">public</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap"><span
+                            class="stat-number" data-target="100">0</span>+</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Countries Covered
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Air Ambulance in UAE | 24X7 Medical Evacuation & Repatriation -->
+    <section id="ae-intro" class="py-12 md:py-16 bg-white border-b border-outline-variant/10">
+        <div class="container mx-auto px-6 md:px-8">
+            <div class="scroll-reveal max-w-4xl mx-auto text-center">
+                <h2 class="font-headline text-2xl md:text-4xl font-extrabold text-primary leading-tight tracking-tight mb-4">
+                    Air Ambulance in UAE | 24X7 Medical Evacuation &amp; Repatriation
+                </h2>
+                <div class="w-16 h-1 bg-secondary mx-auto rounded-full mb-5" aria-hidden="true"></div>
+                <p class="text-on-surface-variant font-body text-[15px] md:text-lg leading-relaxed">
+                    24X7 air ambulance, medical evacuation, and bed-to-bed medical repatriation services from the UAE to destinations worldwide. With rapid coordination, experienced medical crews, and fully equipped transport options, we provide safe and reliable patient transfers from <strong class="text-primary font-bold">Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain</strong> to destinations across Asia, Europe, the Middle East, Africa, North America, and beyond.
+                </p>
+            </div>
+        </div>
+    </section>
+
 
     <!-- Certifications & Trust Section -->
     <section class="py-10 bg-white border-b border-outline-variant/10">
@@ -844,65 +918,6 @@
                     </p>
                 </div>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- Global Network Section -->
-    <section id="global-network-section" class="py-12 bg-surface-container-low/30 border-y border-outline-variant/5">
-        <div class="container mx-auto px-4 md:px-8">
-            <div class="text-center max-w-5xl mx-auto mb-12 scroll-reveal">
-                <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-primary mb-3 tracking-tight">Connected
-                    to Leading Hospitals Globally</h2>
-                <p class="text-on-surface-variant font-body leading-relaxed">Trusted by hospitals, healthcare
-                    institutions, corporations, government agencies, and embassies worldwide.</p>
-            </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 w-full">
-                <!-- Stat 1 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">apartment</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1"><span
-                            class="stat-number" data-target="17000">0</span>+</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Medical Transfers
-                        Coordinated
-                    </p>
-                </div>
-
-                <!-- Stat 2 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">handshake</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1"><span
-                            class="stat-number" data-target="100">0</span>+</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Global Hospital &
-                        Ground Partners
-                    </p>
-                </div>
-
-                <!-- Stat 3 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">support_agent</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1">24X7</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">UAE Command Center
-                    </p>
-                </div>
-
-                <!-- Stat 4 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">public</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1"><span
-                            class="stat-number" data-target="100">0</span>+</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Countries Covered
-                    </p>
-                </div>
             </div>
         </div>
     </section>
@@ -987,36 +1002,184 @@
         </div>
     </section>
 
-    <!-- Air Ambulance Service in Dubai Section -->
-    <section class="py-16 bg-white border-b border-outline-variant/10 relative overflow-hidden">
-        <div class="container mx-auto px-4 md:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 items-center w-full">
-                <!-- Text Content -->
-                <div class="scroll-reveal-left">
-                    <span class="text-xs font-black uppercase tracking-widest text-secondary mb-2 block">24X7 Dubai Medical Flights</span>
-                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-4 tracking-tighter">
-                        Air Ambulance Service in Dubai
+    <!-- Air Ambulance Services in the UAE Section (page H1 + client content) -->
+    <section id="ae-air-ambulance" class="py-16 md:py-24 bg-white border-b border-outline-variant/10 relative overflow-hidden">
+        <div class="container mx-auto px-4 md:px-8 relative z-10 max-w-7xl">
+
+            <!-- Intro: heading, text + photo -->
+            <div class="ae-reveal max-w-4xl">
+                <span class="text-xs font-black uppercase tracking-widest text-secondary mb-3 block">24X7 UAE Medical Flights</span>
+                <h1 class="font-headline text-3xl md:text-4xl xl:text-[2.6rem] font-extrabold text-primary leading-[1.12] tracking-tight">
+                    Air Ambulance Services in the UAE – Medical Evacuation and International Patient Transfers 24X7
+                </h1>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center lg:items-stretch w-full mt-8">
+                <div class="ae-reveal lg:col-span-6">
+                    <div class="text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed space-y-5">
+                        <p class="pl-5 border-l-4 border-secondary text-primary font-semibold">
+                            When a patient is too unwell to travel on a regular flight, arranging medical transport can be difficult for their family. Air Medical 24X7 helps arrange air ambulance services across the UAE, including Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain.
+                        </p>
+                        <p>
+                            Depending on the patient's medical condition, we can arrange a private ICU air ambulance, a stretcher on a commercial flight or a medical escort travelling with the patient. We also help coordinate specialised transfers, including ECMO transportation, where medically and operationally suitable.
+                        </p>
+                        <p>
+                            Our team works with the treating hospital, arranges ground ambulances and coordinates with the receiving hospital. We assist with domestic and international medical transfers, including medical evacuation and repatriation to destinations around the world.
+                        </p>
+                        <p>
+                            Whether a UAE resident needs to return home for further treatment, a visitor needs medical transport after an accident or a patient needs to travel abroad for specialist care, our Global Command Center is available 24X7 to discuss the arrangements.
+                        </p>
+                    </div>
+                </div>
+                <div class="ae-reveal lg:col-span-6" style="--d: 120ms">
+                    <div class="photo-card relative aspect-video lg:aspect-auto lg:h-full bg-primary rounded-2xl overflow-hidden shadow-xl w-full ring-1 ring-outline-variant/10">
+                        <img class="w-full h-full lg:absolute lg:inset-0 object-cover" style="object-position: center 40%;"
+                            src="assets/Air Ambulance Service in Dubai.jpg"
+                            alt="Air Medical 24X7 medical crew caring for a patient on board an ICU air ambulance from the UAE" width="1080" height="1080" loading="lazy" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- International Medical Evacuation from the UAE -->
+            <div class="ae-reveal ae-panel spot relative overflow-hidden mt-16 md:mt-24 p-6 md:p-10 lg:p-12 rounded-3xl bg-surface-container-low/70 ring-1 ring-outline-variant/10">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="ae-icon shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white text-secondary shadow-sm flex items-center justify-center" aria-hidden="true">
+                        <span class="material-symbols-outlined text-2xl md:text-3xl">public</span>
+                    </span>
+                    <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-primary tracking-tight">
+                        International Medical Evacuation from the UAE
                     </h2>
-                    <p class="text-on-surface-variant font-body text-sm leading-relaxed mb-6">
-                        Air Medical 24X7 provides 24X7 air ambulance services from Dubai to India, the UK, Europe and other international destinations. Our services include ICU air ambulance, medical evacuation, medical repatriation, commercial airline stretcher and medical escort services.
+                </div>
+                <div class="max-w-4xl text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed space-y-4">
+                    <p>
+                        The UAE is home to people from many countries. When a serious illness or accident occurs, patients may need to return to their home country or travel abroad for further treatment.
                     </p>
-                    <p class="text-on-surface-variant font-body text-sm leading-relaxed mb-6">
-                        Whether a patient is a UAE resident, expatriate, visitor, or traveller requiring medical repatriation, Air Medical 24X7 coordinates the complete transfer from the hospital, residence, or clinic to the receiving facility. Our bed-to-bed service can include ground ambulance transportation, commercial airline stretcher, medical escort on a commercial flight, or dedicated ICU air ambulance, depending on the patient's medical condition.
+                    <p>
+                        Air Medical 24X7 helps coordinate international medical evacuation from the UAE to destinations across India, the UK, Europe, Asia, Africa, North America and other regions.
                     </p>
+                </div>
+            </div>
+
+            <!-- Air Ambulance Coverage Across the UAE -->
+            <div class="mt-16 md:mt-24">
+                <div class="ae-reveal max-w-4xl mx-auto text-center">
+                    <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-primary mb-4 tracking-tight">
+                        Air Ambulance Coverage Across the UAE
+                    </h2>
+                    <p class="text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed">
+                        We coordinate medical transfers from all seven emirates. The flight and ground ambulance arrangements depend on the patient's location, medical condition and intended destination.
+                    </p>
+                </div>
+                <ul class="ae-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 mt-8 md:mt-10">
+                    <li class="ae-card spot relative overflow-hidden p-6 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                        <span class="ae-num absolute top-4 right-5 font-headline text-4xl font-black leading-none" aria-hidden="true">01</span>
+                        <span class="ae-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">location_on</span>
+                        </span>
+                        <h3 class="font-headline text-lg font-extrabold text-primary leading-snug mb-2 pr-10">Air Ambulance Services in Dubai</h3>
+                        <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>Dubai is a major departure point for international medical transfers. We help arrange ICU air ambulance flights, commercial airline stretcher services and medical escorts for patients travelling from Dubai to destinations worldwide.</p>
+                            <p>Ground ambulance and airport arrangements can also be coordinated as part of the transfer.</p>
+                        </div>
+                    </li>
+                    <li class="ae-card spot relative overflow-hidden p-6 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                        <span class="ae-num absolute top-4 right-5 font-headline text-4xl font-black leading-none" aria-hidden="true">02</span>
+                        <span class="ae-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">location_on</span>
+                        </span>
+                        <h3 class="font-headline text-lg font-extrabold text-primary leading-snug mb-2 pr-10">Air Ambulance Services in Abu Dhabi</h3>
+                        <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>We help arrange domestic and international medical transfers from Abu Dhabi for patients who need further treatment elsewhere or medical repatriation to their home country.</p>
+                        </div>
+                    </li>
+                    <li class="ae-card spot relative overflow-hidden p-6 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                        <span class="ae-num absolute top-4 right-5 font-headline text-4xl font-black leading-none" aria-hidden="true">03</span>
+                        <span class="ae-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">location_on</span>
+                        </span>
+                        <h3 class="font-headline text-lg font-extrabold text-primary leading-snug mb-2 pr-10">Air Ambulance Services in Sharjah</h3>
+                        <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>Patients in Sharjah can receive assistance with private air ambulance arrangements, commercial flight medical support and ground transportation for transfers within the UAE or overseas.</p>
+                        </div>
+                    </li>
+                    <li class="ae-card spot relative overflow-hidden p-6 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                        <span class="ae-num absolute top-4 right-5 font-headline text-4xl font-black leading-none" aria-hidden="true">04</span>
+                        <span class="ae-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">location_on</span>
+                        </span>
+                        <h3 class="font-headline text-lg font-extrabold text-primary leading-snug mb-2 pr-10">Air Ambulance Services in Ajman</h3>
+                        <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>We coordinate medical transfers from Ajman, including ground ambulance arrangements to a suitable departure airport and onward medical transport.</p>
+                        </div>
+                    </li>
+                    <li class="ae-card spot relative overflow-hidden p-6 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                        <span class="ae-num absolute top-4 right-5 font-headline text-4xl font-black leading-none" aria-hidden="true">05</span>
+                        <span class="ae-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">location_on</span>
+                        </span>
+                        <h3 class="font-headline text-lg font-extrabold text-primary leading-snug mb-2 pr-10">Air Ambulance Services in Ras Al Khaimah</h3>
+                        <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>For patients in Ras Al Khaimah who need treatment in another emirate or abroad, we help plan the medical transfer based on their condition and travel requirements.</p>
+                        </div>
+                    </li>
+                    <li class="ae-card spot relative overflow-hidden p-6 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                        <span class="ae-num absolute top-4 right-5 font-headline text-4xl font-black leading-none" aria-hidden="true">06</span>
+                        <span class="ae-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">location_on</span>
+                        </span>
+                        <h3 class="font-headline text-lg font-extrabold text-primary leading-snug mb-2 pr-10">Air Ambulance Services in Fujairah</h3>
+                        <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>We assist with medical transfers from Fujairah, including ground ambulance coordination and flight arrangements for patients travelling to other parts of the UAE or overseas.</p>
+                        </div>
+                    </li>
+                    <li class="ae-card spot relative overflow-hidden p-6 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                        <span class="ae-num absolute top-4 right-5 font-headline text-4xl font-black leading-none" aria-hidden="true">07</span>
+                        <span class="ae-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">location_on</span>
+                        </span>
+                        <h3 class="font-headline text-lg font-extrabold text-primary leading-snug mb-2 pr-10">Air Ambulance Services in Umm Al Quwain</h3>
+                        <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>Patients in Umm Al Quwain can also request help arranging domestic or international medical transfers. Our team reviews the patient's location and medical needs before planning the journey.</p>
+                        </div>
+                    </li>
+                    <li class="ae-card spot relative overflow-hidden p-6 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                        <span class="ae-num absolute top-4 right-5 font-headline text-4xl font-black leading-none" aria-hidden="true">08</span>
+                        <span class="ae-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                            <span class="material-symbols-outlined text-2xl">location_on</span>
+                        </span>
+                        <h3 class="font-headline text-lg font-extrabold text-primary leading-snug mb-2 pr-10">Air Ambulance Services in Al Ain</h3>
+                        <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>We coordinate medical transfers from Al Ain for patients who need to travel to another emirate or return to their home country. Ground ambulance arrangements can be made to connect the patient with a suitable departure airport.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact Air Medical 24X7 for Air Ambulance Services in the UAE -->
+            <div class="ae-reveal mt-16 md:mt-24 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:gap-12 items-center p-7 md:p-10 lg:p-12 rounded-3xl bg-primary text-white shadow-2xl shadow-primary/20">
+                <div>
+                    <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-white mb-4 tracking-tight">
+                        Contact Air Medical 24X7 for Air Ambulance Services in the UAE
+                    </h2>
+                    <div class="max-w-2xl text-white/80 font-body text-[15px] md:text-base leading-relaxed space-y-3">
+                        <p>
+                            Whether you need an air ambulance from the UAE or medical transport to the UAE, our team can help coordinate the arrangements.
+                        </p>
+                        <p>
+                            Share the patient's current location, intended destination and latest medical reports with our Global Command Center. We will review the details and guide you through the available options.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row lg:flex-col gap-3 lg:pl-12 lg:border-l lg:border-white/15">
                     <a href="#home"
-                        class="inline-flex items-center gap-2 px-6 py-3.5 bg-secondary hover:bg-primary text-white font-headline text-xs font-black uppercase tracking-widest rounded-lg transition-all duration-300 shadow-md hover:shadow-lg">
-                        REQUEST A QUOTE FOR AIR AMBULANCE DUBAI
+                        class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-secondary hover:bg-white hover:text-primary text-white font-headline text-xs font-black uppercase tracking-widest rounded-xl transition-all duration-300 shadow-lg shadow-black/20 hover:-translate-y-0.5">
+                        REQUEST A QUOTE FOR UAE AIR AMBULANCE
                         <span class="material-symbols-outlined text-sm">arrow_forward</span>
                     </a>
-                </div>
-                <!-- Image Content -->
-                <div class="scroll-reveal-right">
-                    <div
-                        class="aspect-[4/3] bg-primary rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-700 group max-w-xl mx-auto lg:mx-0 border border-outline-variant/10">
-                        <img class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                            src="assets/Air Ambulance Service in Dubai.jpg"
-                            alt="Air Ambulance Service in Dubai" />
-                    </div>
+                    <a href="tel:+9718000160098" onclick="return gtag_report_phone_conversion(this.href);"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-4 ring-1 ring-white/30 hover:ring-white hover:bg-white/10 text-white font-headline text-sm font-black tracking-wider rounded-xl transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="material-symbols-outlined text-base">call</span>
+                        +971 800 016 0098
+                    </a>
                 </div>
             </div>
         </div>
@@ -1025,24 +1188,30 @@
     <!-- Air Ambulance From Dubai to India Section -->
     <section class="py-16 bg-surface-container-low/40 border-b border-outline-variant/10 relative overflow-hidden">
         <div class="container mx-auto px-4 md:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 items-center w-full">
-                <!-- Image Content (Left on Desktop) -->
-                <div class="scroll-reveal-left order-2 lg:order-1">
-                    <div
-                        class="aspect-[4/3] bg-primary rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-700 group max-w-xl mx-auto lg:mx-0 border border-outline-variant/10">
-                        <img class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                            src="assets/Air Ambulance From Dubai to India.jpg"
-                            alt="Air Ambulance From Dubai to India" />
-                    </div>
-                </div>
-                <!-- Text Content (Right on Desktop) -->
-                <div class="scroll-reveal-right order-1 lg:order-2">
+            <!-- Heading (above the photo + paragraphs row) -->
+            <div class="scroll-reveal-left">
                     <span class="text-xs font-black uppercase tracking-widest text-secondary mb-2 block">Dubai to India Transfers</span>
-                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-4 tracking-tighter">
+                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-6 tracking-tighter">
                         Air Ambulance From Dubai to India
                     </h2>
-                    <p class="text-on-surface-variant font-body text-sm leading-relaxed mb-6">
+            </div>
+            <div id="ae-india-row" class="grid grid-cols-1 lg:grid-cols-[var(--india-img)_1fr] gap-8 md:gap-10 items-center w-full">
+                <!-- Image Content (Left on Desktop): 4:3 photo (crew member and patient in full view), sized to the paragraphs beside it -->
+                <div class="scroll-reveal-left order-2 lg:order-1">
+                    <div
+                        class="photo-card relative aspect-[4/3] bg-primary rounded-2xl overflow-hidden shadow-xl w-full border border-outline-variant/10">
+                        <img class="absolute inset-0 w-full h-full object-cover" style="object-position: center 8%;"
+                            src="assets/Air Ambulance From Dubai to India.jpg"
+                            alt="Air Ambulance From Dubai to India" width="1080" height="1080" loading="lazy" />
+                    </div>
+                </div>
+                <!-- Text Content (Right on Desktop): paragraphs + button, lined up with the photo -->
+                <div class="scroll-reveal-right order-1 lg:order-2">
+                    <p class="text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed mb-4">
                         Air Medical 24X7 provides air ambulance and medical flight services from Dubai to cities across India. We coordinate ICU air ambulance transfers, commercial airline stretcher services, medical escorts and medical repatriation for patients travelling from the UAE to India.
+                    </p>
+                    <p class="text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed mb-6">
+                        We help coordinate air ambulance services from Dubai to India, supporting patients who need medical supervision during an international journey. If someone is recovering from major surgery, dealing with a serious illness or requires intensive care, the transportation arrangements are planned around their medical condition. Our team coordinates with treating hospitals, medical professionals and receiving facilities to make the transfer as straightforward as possible.
                     </p>
                     <a href="#home"
                         class="inline-flex items-center gap-2 px-6 py-3.5 bg-secondary hover:bg-primary text-white font-headline text-xs font-black uppercase tracking-widest rounded-lg transition-all duration-300 shadow-md hover:shadow-lg">
@@ -1057,14 +1226,18 @@
     <!-- Air Ambulance & Medical Stretcher Costs from UAE Section -->
     <section class="py-16 bg-white border-b border-outline-variant/10 relative overflow-hidden">
         <div class="container mx-auto px-4 md:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
-                <!-- Text Content -->
-                <div class="scroll-reveal-left">
+            <!-- Heading (above the paragraph + photo row) -->
+            <div class="scroll-reveal-left">
                     <span class="text-xs font-black uppercase tracking-widest text-secondary mb-2 block">Transparent
                         Pricing</span>
                     <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-6 tracking-tighter">
                         Air Ambulance &amp; Airline Stretcher Costs from the UAE
                     </h2>
+            </div>
+            <!-- Paragraphs + photo: the photo lines up with the paragraphs only -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center xl:items-stretch w-full">
+                <!-- Text Content -->
+                <div class="scroll-reveal-left">
                     <div class="text-on-surface-variant font-body leading-relaxed space-y-4 text-sm">
                         <p>
                             The cost of medical repatriation from the UAE depends on the chosen transport configuration,
@@ -1089,25 +1262,25 @@
                             Contact our Global Command Center 24X7 for a customized quote. Our dispatch team responds
                             within 30 minutes.
                         </p>
-                        <div class="pt-4">
-                            <a href="tel:+9718000160098" onclick="return gtag_report_phone_conversion(this.href);"
-                                class="inline-flex items-center gap-2 px-6 py-3.5 bg-secondary hover:bg-primary text-white font-headline text-xs font-black uppercase tracking-widest rounded-lg transition-all duration-300 shadow-md hover:shadow-lg">
-                                <span class="material-symbols-outlined text-sm">call</span>
-                                Call UAE Emergency Desk
-                            </a>
-                        </div>
                     </div>
                 </div>
 
-                <!-- Photo (uae-country.jpg) -->
+                <!-- Photo: same height as the text beside it -->
                 <div class="scroll-reveal-right">
                     <div
-                        class="aspect-[16/10] bg-primary rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-700 group max-w-xl mx-auto lg:mx-0">
-                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        class="photo-card relative aspect-video xl:aspect-auto xl:h-full bg-primary rounded-2xl overflow-hidden shadow-xl w-full">
+                        <img class="w-full h-full xl:absolute xl:inset-0 object-cover" style="object-position: 70% center;"
                             src="assets/dubai_airport_air_ambulance_transfer.jpg"
                             alt="Air Medical 24X7 medical team transferring a patient to an ICU air ambulance at Dubai International Airport" />
                     </div>
                 </div>
+            </div>
+            <div class="scroll-reveal-left mt-8">
+                <a href="tel:+9718000160098" onclick="return gtag_report_phone_conversion(this.href);"
+                    class="inline-flex items-center gap-2 px-6 py-3.5 bg-secondary hover:bg-primary text-white font-headline text-xs font-black uppercase tracking-widest rounded-lg transition-all duration-300 shadow-md hover:shadow-lg">
+                    <span class="material-symbols-outlined text-sm">call</span>
+                    Call UAE Emergency Desk
+                </a>
             </div>
         </div>
     </section>
@@ -15377,23 +15550,26 @@
     <section class="py-16 bg-surface-container-low relative overflow-hidden">
         <div class="container mx-auto px-6 md:px-8 relative z-10">
 
-            <!-- Top Row: Photo + Features -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-14">
+            <!-- Heading (above the photo + features row) -->
+            <div class="scroll-reveal-left">
+                <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-8 leading-tight">
+                    Why Families in the UAE Rely on Air Medical 24X7
+                </h2>
+            </div>
+            <!-- Top Row: Photo + Features (photo lines up with the feature points only) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center xl:items-stretch mb-14">
 
                 <!-- Photo -->
                 <div class="scroll-reveal-left">
                     <div
-                        class="aspect-[16/10] bg-primary rounded-xl overflow-hidden shadow-xl hover:shadow-2xl rotate-1 hover:rotate-0 transition-all duration-700 group max-w-xl mx-auto lg:mx-0">
-                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        class="photo-card relative aspect-video xl:aspect-auto xl:h-full bg-primary rounded-2xl overflow-hidden shadow-xl w-full">
+                        <img class="w-full h-full xl:absolute xl:inset-0 object-cover" style="object-position: left center;"
                             src="assets/patient_transfer_cabin.jpg" alt="Air Medical 24X7 UAE clinical team" />
                     </div>
                 </div>
 
                 <!-- Features -->
                 <div class="scroll-reveal-right">
-                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-6 leading-tight">
-                        Why Families in the UAE Rely on Air Medical 24X7
-                    </h2>
                     <div class="space-y-7">
                         <div class="feature-item flex gap-5 opacity-0 translate-x-8" data-index="0">
                             <div
@@ -16248,6 +16424,99 @@
                 });
             });
         });
+
+        // Phones: show the hospital stats section (4 tiles) between the hero photo and the quote form.
+        // Desktop/tablet (and no-JS): it stays directly below the hero.
+        (function () {
+            var sec = document.getElementById('global-network-section');
+            var hero = document.getElementById('home');
+            var form = hero && hero.querySelector('.quote-form-mobile');
+            if (!sec || !hero || !form || !window.matchMedia) return;
+            var mq = window.matchMedia('(max-width: 768px)');
+            var photo = hero.querySelector('.hero-bg-mobile-top');
+            var headline = hero.querySelector('.hero-headline');
+            function fit() {
+                if (photo) photo.style.height = '';
+                if (!mq.matches || !photo) { sec.style.marginTop = ''; return; }
+                if (headline) {
+                    photo.style.height = Math.round(headline.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 20) + 'px';
+                }
+                sec.style.marginTop = '0px';
+                var gap = photo.offsetTop + photo.offsetHeight - (sec.getBoundingClientRect().top - hero.getBoundingClientRect().top);
+                sec.style.marginTop = Math.max(0, Math.round(gap)) + 'px';
+            }
+            function place() {
+                if (mq.matches) {
+                    if (sec.nextElementSibling !== form) form.parentNode.insertBefore(sec, form);
+                } else if (hero.nextElementSibling !== sec) {
+                    hero.insertAdjacentElement('afterend', sec);
+                }
+                fit();
+            }
+            place();
+            if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+            window.addEventListener('resize', fit);
+            window.addEventListener('load', fit);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        })();
+
+        // Pointer spotlight on the UAE service cards
+        document.querySelectorAll('.spot').forEach(function (el) {
+            el.addEventListener('mousemove', function (e) {
+                var r = el.getBoundingClientRect();
+                el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+                el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+            });
+        });
+
+        // UAE section: fade blocks up as they scroll into view
+        (function () {
+            var sec = document.getElementById('ae-air-ambulance');
+            if (!sec || !('IntersectionObserver' in window) ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var items = sec.querySelectorAll('.ae-reveal');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) { en.target.classList.add('ae-in'); io.unobserve(en.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            items.forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('ae-in');
+                io.observe(el);
+            });
+            sec.classList.add('ae-anim');
+        })();
+
+        // UAE routes: tabs on desktop, single-open accordion on mobile
+        (function () {
+            var box = document.querySelector('[data-ae-tabs]');
+            if (!box) return;
+            var btns = [].slice.call(box.querySelectorAll('.ae-tab'));
+            var mq = window.matchMedia('(min-width: 1024px)');
+            function panel(b) { return document.getElementById(b.getAttribute('aria-controls')); }
+            function set(b, open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); panel(b).hidden = !open; }
+            function show(i) { btns.forEach(function (b, j) { set(b, j === i); }); }
+            btns.forEach(function (b, i) {
+                b.addEventListener('click', function () {
+                    if (mq.matches || b.getAttribute('aria-expanded') !== 'true') show(i); else set(b, false);
+                });
+                b.addEventListener('keydown', function (e) {
+                    if (!mq.matches) return;
+                    var n = null;
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % btns.length;
+                    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + btns.length) % btns.length;
+                    else if (e.key === 'Home') n = 0;
+                    else if (e.key === 'End') n = btns.length - 1;
+                    if (n !== null) { e.preventDefault(); show(n); btns[n].focus(); }
+                });
+            });
+            function sync() {
+                if (mq.matches && !btns.some(function (b) { return b.getAttribute('aria-expanded') === 'true'; })) show(0);
+            }
+            box.classList.add('ae-tabs-on');
+            show(0);
+            if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+        })();
 
         // WhatsApp floating button scroll trigger
         document.addEventListener('DOMContentLoaded', function () {
