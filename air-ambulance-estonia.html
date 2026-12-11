@@ -227,6 +227,310 @@
         @keyframes route-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .route-card { animation: none; } }
     </style>
+    <style>
+        /* Emergency call banner: only the red background should blink, the
+           white text stays fully solid. The background lives on a ::before
+           layer so its opacity animates independently of the text. */
+        .call-banner-blink-bg {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .call-banner-blink-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            border-radius: inherit;
+            background-color: #b7102a;
+            opacity: 0.95;
+            animation: call-banner-blink 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .call-banner-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Soft white haze behind the hero headline (text on the photo):
+           strongest behind the words, fading smoothly into the photo to the
+           right and at the top/bottom, with only a very light blur. */
+        @media (min-width: 769px) {
+            .hero-headline {
+                position: relative;
+                isolation: isolate;
+            }
+
+            .hero-headline::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                pointer-events: none;
+                -webkit-backdrop-filter: blur(2px);
+                backdrop-filter: blur(2px);
+                /* tablet: headline is centred, so the haze is centred too */
+                inset: -3rem -2rem;
+                background: radial-gradient(ellipse 55% 55% at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0) 100%);
+                -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 40%, transparent 100%);
+                mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, #000 40%, transparent 100%);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            /* desktop: headline is on the left, so the haze runs in from the
+               left edge of the screen and fades out to the right */
+            .hero-headline::before {
+                inset: -6rem -6rem -6rem -50vw;
+                /* lighter wash and no blur, so the photo stays clear */
+                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.74) calc(100% - 12rem), rgba(255, 255, 255, 0.32) calc(100% - 5rem), rgba(255, 255, 255, 0) 100%);
+                -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 13rem), transparent 100%), linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 13rem), transparent 100%), linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+                mask-composite: intersect;
+            }
+
+            /* soft white glow around the hero text so it stays clear on a busy photo */
+            #home .hero-headline h2,
+            #home .hero-headline p {
+                text-shadow: 0 0 2px rgba(255, 255, 255, 0.9), 0 0 14px rgba(255, 255, 255, 0.85);
+            }
+        }
+
+        @keyframes call-banner-blink {
+            50% {
+                opacity: 0.35;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #home {
+                min-height: 0;
+                /* the hero already starts below the nav + ticker on phones, so only a
+                   small top padding is needed (text starts near the top of the photo) */
+                padding-top: 1rem;
+                /* same light grey as the stats tiles section, so the tiles and the
+                   quote form below the photo sit on one continuous background */
+                background-color: #f8f9fa;
+            }
+
+            #home .hero-bg-mobile-top {
+                bottom: auto;
+                height: 300px;
+                background-position: top center;
+                transform: scale(1);
+            }
+
+            /* Phones: headline on the photo (left), crew visible on the right.
+               The photo is taller here so text and scene both fit. */
+            #home .hero-bg-mobile-top.hero-bg-ee {
+                height: clamp(380px, 112vw, 470px);
+            }
+
+            #home .hero-headline {
+                align-self: flex-start;
+                width: 66%;
+                max-width: 24rem;
+                text-align: left;
+                position: relative;
+                isolation: isolate;
+                padding-top: 0;
+            }
+
+            #home .hero-headline > span {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            #home .hero-headline h2 {
+                font-size: clamp(1.35rem, 6.4vw, 2.3rem);
+            }
+
+            #home .hero-headline h2 > span {
+                font-size: clamp(1.6rem, 7.7vw, 2.8rem);
+            }
+
+            #home .hero-headline p {
+                font-size: clamp(0.8rem, 3.6vw, 1.15rem);
+            }
+
+            #home .hero-headline a {
+                padding: 0.7rem 1.1rem;
+                gap: 0.45rem;
+                font-size: clamp(0.75rem, 3.3vw, 0.9rem);
+                letter-spacing: 0.02em;
+            }
+
+            /* soft white wash behind the text, built like the desktop one: fades to
+               the right and at the top/bottom. The blur is smaller because the
+               photo is drawn much smaller on a phone. */
+            #home .hero-headline::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                pointer-events: none;
+                inset: -3rem -5rem -3rem -1rem;
+                /* stays strong across the full width of the text lines (they
+                   run over the bright jet), then fades into the photo */
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.82) 62%, rgba(255, 255, 255, 0.5) 80%, rgba(255, 255, 255, 0) 98%);
+                -webkit-backdrop-filter: blur(0.5px);
+                backdrop-filter: blur(0.5px);
+                -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 74%, transparent 98%), linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(90deg, #000 0%, #000 74%, transparent 98%), linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+                mask-composite: intersect;
+            }
+
+            /* soft white glow around the hero text (same as desktop) so the
+               lines stay crisp over the busy photo */
+            #home .hero-headline h2,
+            #home .hero-headline p {
+                text-shadow: 0 0 2px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.9);
+            }
+
+            /* hero photo: keep the crew and stretcher in view */
+            #home .hero-bg-mobile-top.hero-bg-ee {
+                background-position: 62% bottom;
+            }
+
+            #home .call-banner-mobile {
+                width: fit-content;
+                max-width: 92%;
+                margin: 0 auto;
+                padding: 0.6rem 1.1rem;
+                border-radius: 0.75rem;
+            }
+
+            #home .call-banner-mobile h2,
+            #home .call-banner-mobile p {
+                display: block;
+                font-size: 1rem;
+                line-height: 1.4;
+                margin: 0;
+            }
+
+            #home .call-banner-mobile p {
+                margin-top: 0.25rem;
+            }
+
+            #home .call-banner-mobile .material-symbols-outlined {
+                font-size: 1rem;
+                vertical-align: -2px;
+            }
+
+            #home .call-banner-mobile br {
+                display: none;
+            }
+
+            #home .quote-form-mobile {
+                margin-top: 7rem;
+            }
+
+            /* Phones: the hospital stats section (4 tiles) is moved
+               (by the script at the end of the page) between the hero photo and the
+               quote form. It starts where the photo ends and runs edge to edge. */
+            #home #global-network-section {
+                /* full width; the top margin is set by the script so the section
+                   starts exactly where the photo ends */
+                margin: 6.375rem calc(50% - 50vw) 0;
+                width: 100vw;
+                padding: 1.25rem 0;
+                background-color: #f8f9fa;
+                border: 0;
+            }
+
+            #home #global-network-section .container {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            /* same 1.25rem gap below the tiles as above them (cancels the 1rem flex gap) */
+            #home #global-network-section ~ .quote-form-mobile {
+                margin-top: -1rem;
+            }
+
+            /* Quote form on the light background: raised 3D card with a soft, blended edge */
+            #home .quote-form-mobile {
+                background-image: linear-gradient(180deg, #ffffff 0%, #ffffff 70%, #f9fbfd 100%);
+                border: 1px solid rgba(0, 53, 95, 0.08);
+                box-shadow:
+                    0 0 0 6px rgba(0, 53, 95, 0.035),
+                    inset 0 1px 0 rgba(255, 255, 255, 1),
+                    0 2px 4px rgba(0, 53, 95, 0.06),
+                    0 10px 20px -6px rgba(0, 53, 95, 0.16),
+                    0 26px 44px -14px rgba(0, 53, 95, 0.28);
+            }
+        }
+        /* Desktop hero: start the photo below the nav bar (instead of behind it)
+           so the full scene shows without extra zoom. The cards sit at the
+           bottom of the hero. */
+        @media (min-width: 1024px) {
+            #home {
+                justify-content: flex-end;
+                background-color: #ffffff;
+            }
+
+            #home .hero-bg-ee {
+                top: 80px;
+                /* No extra zoom: the photo just covers the area below the nav. */
+                background-size: cover;
+                background-position: center center;
+            }
+        }
+
+        /* Estonia content section: pointer spotlight, card hover, numbers, scroll fade-in */
+        .spot::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(183, 16, 42, 0.07), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .spot:hover::before { opacity: 1; }
+        .ee-card {
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .ee-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 0 1px rgba(183, 16, 42, 0.35), 0 24px 44px -20px rgba(0, 49, 95, 0.35);
+        }
+        .ee-num {
+            color: rgba(0, 49, 95, 0.09);
+            transition: color 0.3s ease;
+        }
+        .ee-card:hover .ee-num { color: rgba(183, 16, 42, 0.55); }
+        .ee-icon { transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease; }
+        .ee-card:hover .ee-icon,
+        .ee-panel:hover .ee-icon {
+            background-color: #b7102a;
+            color: #fff;
+            transform: scale(1.06);
+        }
+        .ee-card h3 { transition: color 0.3s ease; }
+        .ee-card:hover h3 { color: #b7102a; }
+        /* Section photo: lifts slightly on hover (no zoom, no crop) */
+        .photo-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+        .photo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 50px -18px rgba(0, 49, 95, 0.35);
+        }
+        /* Blocks fade up as they scroll into view (only once the script has run) */
+        .ee-anim .ee-reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease var(--d, 0ms), transform 0.6s ease var(--d, 0ms);
+        }
+        .ee-anim .ee-reveal.ee-in { opacity: 1; transform: none; }
+        .ee-anim .ee-card.ee-reveal.ee-in { transition: opacity 0.6s ease var(--d, 0ms), transform 0.35s ease, box-shadow 0.35s ease; }
+        .ee-anim .ee-card.ee-reveal.ee-in:hover { transform: translateY(-6px); }
+        @media (prefers-reduced-motion: reduce) {
+            .ee-card, .ee-card:hover, .ee-icon, .photo-card, .photo-card:hover { transition: none; transform: none; }
+            .ee-anim .ee-reveal { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
 </head>
 
 <body class="bg-background text-on-surface font-body selection:bg-secondary selection:text-white pb-16 lg:pb-0">
@@ -261,11 +565,19 @@
                     </span>
                     <span class="material-symbols-outlined text-[#ff1744] text-lg md:text-2xl"
                         style="font-variation-settings: 'FILL' 0, 'wght' 800;">call</span>
-                    <span class="font-extrabold tracking-tight" style="font-size: calc(1rem + 5pt);">+44 800 229 4751</span>
+                    <span class="font-black tracking-tight text-base whitespace-nowrap md:[font-size:calc(1rem_+_5pt)]">+44 800 229 4751</span>
                 </a>
             </div>
         </div>
     </nav>
+
+    <!-- Mobile Ticker Carousel (End-to-End) -->
+    <div class="lg:hidden w-full overflow-hidden bg-[#b7102a] text-white py-2.5 relative mt-16">
+        <div class="flex whitespace-nowrap animate-marquee text-[12px] font-black uppercase tracking-wide">
+            <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
+            <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
+        </div>
+    </div>
 
     <!-- Hero -->
     <header
@@ -273,282 +585,41 @@
         id="home">
 
         <!-- Background Image with Subtle Blur -->
-        <div class="absolute inset-0 bg-[url('assets/air_ambulance_aircraft_hero_image.png')] bg-cover bg-center parallax-bg scale-110 hero-bg-blur"
-            data-alt="dramatic close-up of a long-range medical transport aircraft on the tarmac, ready for emergency air medical dispatch.">
+        <div class="absolute inset-0 bg-cover bg-center parallax-bg hero-bg-mobile-top hero-bg-ee"
+            style="background-image: url('assets/air-ambulance-estonia-tallinn-airport-hero.webp');"
+            data-alt="Medical crew loading a patient on a stretcher from a ground ambulance into an air ambulance jet at Tallinn Airport, Estonia.">
         </div>
 
-        <!-- Dark gradient overlay -->
-        <div class="absolute inset-0 bg-primary/75"></div>
-        <!-- Mobile Ticker Carousel (End-to-End) -->
-        <div class="lg:hidden w-full overflow-hidden bg-[#b7102a] text-white py-2.5 z-20 relative mb-6">
-            <div class="flex whitespace-nowrap animate-marquee text-[12px] font-black uppercase tracking-wide">
-                <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
-                <span class="px-4 flex items-center gap-2">✓ ISO Certified | ✓ 17,000+ Patients Assisted | ✓ 193+ Countries Served | ✓ 24X7 Emergency Response</span>
-            </div>
-        </div>
+        <!-- Dark gradient overlay removed for clarity -->
+        <div class="absolute inset-0"></div>
 
-        <!-- SECTION START: Hero 2-Panel Card (Keep structure, background layout, and padding identical) -->
-        <!-- Centered 2-Panel Form Card -->
-        <div class="container mx-auto px-4 md:px-8 relative z-10 w-full">
-            <div
-                class="max-w-4xl mx-auto bg-surface-container-lowest rounded-2xl shadow-[0_40px_80px_rgba(0,53,95,0.40)] overflow-hidden border border-white/10">
-                <div class="grid grid-cols-1 lg:grid-cols-2">
+        <!-- Side-by-Side Floating Cards -->
+        <div class="container mx-auto px-4 md:px-8 relative z-10 w-full max-w-7xl">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-16 pt-2 md:pt-10">
 
-                    <!-- Left Panel: Navy / Info -->
-                    <div
-                        class="bg-primary p-8 md:p-10 text-white hidden lg:flex flex-col justify-start relative overflow-hidden group">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-                        </div>
-                        <div class="relative z-10">
-                            <h1 class="font-headline text-xl font-extrabold leading-tight mb-3">
-                                Air Ambulance in Estonia | 24X7 Medical Evacuation & Repatriation
-                            </h1>
-                            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-                                Global bed-to-bed medical repatriation from anywhere in Estonia, including Tallinn, Tartu, Narva, Parnu, Kohtla-Jarve, to destinations worldwide. Rapid dispatch with a fully equipped medical crew, providing safe and reliable transfers from Estonia to anywhere in the world.
-                            </p>
-                            <!-- Destinations Grid by Region — 3 columns, no scroll -->
-                            <div class="space-y-2">
-
-                                <!-- Asia & Subcontinent -->
-                                <div>
-                                    <a href="#region-asia" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">Asia & Subcontinent</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            India</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Bangladesh</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Sri Lanka</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Pakistan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Nepal</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Philippines</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Indonesia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Thailand</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Malaysia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Japan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            South Korea</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Singapore</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Vietnam</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Myanmar</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Taiwan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            China</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Cambodia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-asia" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Maldives</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Middle East & Central Asia -->
-                                <div>
-                                    <a href="#region-middle-east" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">Middle East & Central Asia</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Saudi Arabia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Lebanon</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Kyrgyzstan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Oman</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Jordan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Tajikistan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Qatar</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Iraq</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Azerbaijan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Kuwait</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Uzbekistan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Armenia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Bahrain</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Kazakhstan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Georgia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Egypt</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Sudan</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Iran</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-middle-east" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            UAE</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- USA, Canada & Europe -->
-                                <div>
-                                    <a href="#region-europe-usa" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">USA, Canada & Europe</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            USA</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Switzerland</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Italy</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Germany</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            France</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Spain</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Canada</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Netherlands</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Russia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Norway</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Ireland</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Ukraine</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Denmark</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-europe-usa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Portugal</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Oceania -->
-                                <div>
-                                    <a href="#region-oceania" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">Oceania</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-oceania" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Australia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-oceania" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            New Zealand</a></li>
-                                    </ul>
-                                </div>
-
-                                <!-- Africa -->
-                                <div>
-                                    <a href="#region-africa" class="region-link text-[8px] font-black uppercase tracking-[0.18em] text-white underline mb-1 hover:text-secondary block">Africa</a>
-                                    <ul
-                                        class="grid grid-cols-3 gap-x-2 gap-y-0.5 text-[9px] text-slate-200 font-semibold">
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Ethiopia</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Kenya</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Nigeria</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Ghana</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Tanzania</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Uganda</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Rwanda</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            South Africa</a></li>
-                                        <li class="flex items-center gap-1"><span
-                                                class="w-1 h-1 rounded-full bg-secondary flex-shrink-0"></span><a href="#region-africa" class="hover:text-secondary hover:underline transition-all">Estonia to
-                                            Cameroon</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Decorative icon -->
-                        <div
-                            class="absolute -bottom-10 -right-10 opacity-10 group-hover:opacity-20 transition-opacity duration-500 group-hover:scale-110 transform">
-                            <span class="material-symbols-outlined text-[200px]">support_agent</span>
-                        </div>
-                    </div>
-
-                    <!-- Right Panel: White / Quote Form -->
-                    <div class="p-5 md:p-10 bg-white">
+                <!-- Left Panel: Hero headline + click-to-call (text directly on the photo) -->
+                <div class="hero-headline w-full lg:w-[55%] lg:self-start lg:pt-4 text-center lg:text-left">
+                    <h2 class="font-headline font-extrabold text-primary leading-[1.05] tracking-tight text-[1.6rem] sm:text-3xl md:text-4xl lg:text-5xl">
+                        Air Ambulance<br> Service in
+                        <span class="block text-secondary text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl mt-1">Estonia</span>
+                    </h2>
+                    <p class="mt-3 md:mt-4 font-headline font-bold text-primary text-sm sm:text-lg md:text-xl leading-snug">
+                        Fast, Safe &amp; Reliable<br> Medical Transfer by Air<br> <span id="hero-line3"><span class="whitespace-nowrap">When Every Second Counts,</span> <span class="whitespace-nowrap">We Fly.</span></span>
+                    </p>
+                    <span class="block w-14 md:w-20 h-1 md:h-1.5 bg-secondary mt-3 md:mt-4 mx-auto lg:mx-0" aria-hidden="true"></span>
+                    <a href="tel:+448002294751" onclick="return gtag_report_phone_conversion(this.href);"
+                        aria-label="Emergency helpline number - call toll free +44 800 229 4751" title="Call +44 800 229 4751"
+                        class="mt-3 md:mt-4 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 md:px-7 rounded-[9999px] bg-secondary hover:bg-[#9a0d23] text-white font-headline font-extrabold tracking-[0.02em] leading-none text-sm sm:text-base whitespace-nowrap shadow-lg shadow-secondary/30 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+                        <span class="material-symbols-outlined leading-none text-[1.5em] tracking-normal" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">call</span>
+                        <span>Emergency Helpline Number</span>
+                    </a>
+                </div>
+                <!-- Right Panel: White / Quote Form -->
+                <div
+                    class="quote-form-mobile p-6 md:p-10 bg-white rounded-3xl shadow-2xl w-full lg:w-[45%] lg:max-w-md">
                         <div class="mb-5 text-center">
                             <h3 class="font-headline text-lg sm:text-xl font-extrabold text-primary mb-1">
-                                Request an Air Ambulance Quote
+                                Get Assistance for Your Patient Transfer
                             </h3>
                             <p class="text-slate-500 text-[10px] sm:text-[11px] font-semibold leading-normal">
                                 No obligation &bull; Confidential assessment &bull; Response within 30 minutes
@@ -639,10 +710,80 @@
                         </form>
                     </div>
 
-                </div>
             </div>
         </div>
     </header>
+
+    <!-- Global Network Section -->
+    <section id="global-network-section" class="py-8 md:py-12 bg-surface-container-low/30 border-y border-outline-variant/5">
+        <div class="container mx-auto px-6 md:px-8">
+            <div class="gn-heading text-center max-w-5xl mx-auto mb-5 md:mb-12 scroll-reveal">
+                <h2 class="font-headline text-xl sm:text-2xl md:text-3xl font-extrabold text-primary mb-1.5 md:mb-3 tracking-tight">Connected
+                    to Leading Hospitals Globally</h2>
+                <p class="text-on-surface-variant font-body text-sm md:text-base leading-relaxed">Trusted by hospitals, healthcare
+                    institutions, corporations, government agencies, and embassies worldwide.</p>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 md:gap-8">
+                <!-- Stat 1 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">apartment</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap"><span
+                            class="stat-number" data-target="17000">0</span>+</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Medical Transfers Coordinated
+                    </p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">handshake</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap"><span
+                            class="stat-number" data-target="100">0</span>+</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Global Hospital & Ground Partners
+                    </p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">support_agent</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap">24X7</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Estonia Command Center
+                    </p>
+                </div>
+
+                <!-- Stat 4 -->
+                <div
+                    class="stat-item bg-white px-1 py-3 sm:p-4 md:p-8 rounded-xl md:rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
+                    <span
+                        class="material-symbols-outlined text-xl sm:text-2xl md:text-3xl text-secondary mb-1.5 md:mb-3 block group-hover:scale-110 transition-transform">public</span>
+                    <div class="font-headline text-[15px] sm:text-xl md:text-4xl font-black text-primary mb-1 leading-none md:leading-tight whitespace-nowrap"><span
+                            class="stat-number" data-target="100">0</span>+</div>
+                    <p class="text-on-surface-variant text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-normal md:tracking-widest leading-tight">Countries Covered</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Air Ambulance in Estonia | 24X7 Medical Evacuation & Repatriation -->
+    <section id="ee-intro" class="py-12 md:py-16 bg-white border-b border-outline-variant/10">
+        <div class="container mx-auto px-6 md:px-8">
+            <div class="scroll-reveal max-w-4xl mx-auto text-center">
+                <h2 class="font-headline text-2xl md:text-4xl font-extrabold text-primary leading-tight tracking-tight mb-4">
+                    Air Ambulance in Estonia | 24X7 Medical Evacuation &amp; Repatriation
+                </h2>
+                <div class="w-16 h-1 bg-secondary mx-auto rounded-full mb-5" aria-hidden="true"></div>
+                <p class="text-on-surface-variant font-body text-[15px] md:text-lg leading-relaxed">
+                    Global bed-to-bed medical repatriation from anywhere in Estonia, including <strong class="text-primary font-bold">Tallinn, Tartu, Narva, Parnu, Kohtla-Jarve</strong>, to destinations worldwide. Rapid dispatch with a fully equipped medical crew, providing safe and reliable transfers from Estonia to anywhere in the world.
+                </p>
+            </div>
+        </div>
+    </section>
 
     <!-- Certifications & Trust Section -->
     <section class="py-10 bg-white border-b border-outline-variant/10">
@@ -683,62 +824,6 @@
                     </p>
                 </div>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- Global Network Section -->
-    <section id="global-network-section" class="py-12 bg-surface-container-low/30 border-y border-outline-variant/5">
-        <div class="container mx-auto px-6 md:px-8">
-            <div class="text-center max-w-5xl mx-auto mb-12 scroll-reveal">
-                <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-primary mb-3 tracking-tight">Connected
-                    to Leading Hospitals Globally</h2>
-                <p class="text-on-surface-variant font-body leading-relaxed">Trusted by hospitals, healthcare
-                    institutions, corporations, government agencies, and embassies worldwide.</p>
-            </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-                <!-- Stat 1 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">apartment</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1"><span
-                            class="stat-number" data-target="17000">0</span>+</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Medical Transfers Coordinated
-                    </p>
-                </div>
-
-                <!-- Stat 2 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">handshake</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1"><span
-                            class="stat-number" data-target="100">0</span>+</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Global Hospital & Ground Partners
-                    </p>
-                </div>
-
-                <!-- Stat 3 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">support_agent</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1">24X7</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Estonia Command Center
-                    </p>
-                </div>
-
-                <!-- Stat 4 -->
-                <div
-                    class="stat-item bg-white p-5 md:p-8 rounded-2xl border border-outline-variant/10 shadow-sm text-center hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group">
-                    <span
-                        class="material-symbols-outlined text-3xl text-secondary mb-3 block group-hover:scale-110 transition-transform">public</span>
-                    <div class="font-headline text-2xl md:text-4xl font-black text-primary mb-1"><span
-                            class="stat-number" data-target="100">0</span>+</div>
-                    <p class="text-on-surface-variant text-xs font-black uppercase tracking-widest">Countries Covered</p>
-                </div>
             </div>
         </div>
     </section>
@@ -823,37 +908,162 @@
         </div>
     </section>
 
-    <!-- Air Ambulance Services in Estonia Section -->
-    <section class="py-16 bg-white border-b border-outline-variant/10 relative overflow-hidden">
-        <div class="container mx-auto px-4 md:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 items-center w-full">
-                <!-- Text Content -->
-                <div class="scroll-reveal-left">
-                    <span class="text-xs font-black uppercase tracking-widest text-secondary mb-2 block">24X7 Estonia Medical Flights</span>
-                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-4 tracking-tighter">
-                        Air Ambulance Services in Estonia
-                    </h2>
-                    <p class="text-on-surface-variant font-body text-sm leading-relaxed mb-4">
-                        Whether a patient is a Estonia resident, expatriate, visitor, or traveller requiring medical repatriation, Air Medical 24X7 coordinates the complete transfer from the hospital, residence, or clinic in Estonia to the receiving facility abroad.
-                    </p>
-                    <p class="text-on-surface-variant font-body text-sm leading-relaxed mb-6">
-                        Depending on the patient's medical condition, we can arrange ground ambulance transportation, commercial airline stretcher services, medical escort on a commercial flight, or a dedicated ICU air ambulance.
-                    </p>
-                    <a href="#home"
-                        class="inline-flex items-center gap-2 px-6 py-3.5 bg-secondary hover:bg-primary text-white font-headline text-xs font-black uppercase tracking-widest rounded-lg transition-all duration-300 shadow-md hover:shadow-lg">
-                        REQUEST A QUOTE FOR Estonia AIR AMBULANCE
-                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                    </a>
-                </div>
-                <!-- Image Content -->
-                <div class="scroll-reveal-right">
-                    <div
-                        class="aspect-[4/3] bg-primary rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-700 group max-w-xl mx-auto lg:mx-0 border border-outline-variant/10">
-                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position: center 43%;"
-                            src="assets/Air Ambulance Services.jfif"
-                            alt="Air Ambulance Services in Estonia" />
+    <!-- Air Ambulance Services in Estonia Section (page H1 + client content) -->
+    <section id="ee-air-ambulance" class="py-16 md:py-24 bg-white border-b border-outline-variant/10 relative overflow-hidden">
+        <div class="container mx-auto px-4 md:px-8 relative z-10 max-w-7xl">
+
+            <!-- Intro: heading, text + photo -->
+            <div class="ee-reveal max-w-4xl">
+                <span class="text-xs font-black uppercase tracking-widest text-secondary mb-3 block">24X7 Estonia Medical Flights</span>
+                <h1 class="font-headline text-3xl md:text-4xl xl:text-[2.6rem] font-extrabold text-primary leading-[1.12] tracking-tight">
+                    Air Ambulance Services in Estonia &ndash; International Medical Evacuation &amp; Patient Repatriation 24X7
+                </h1>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full mt-8">
+                <div class="ee-reveal lg:col-span-6">
+                    <div class="text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed space-y-5">
+                        <p class="pl-5 border-l-4 border-secondary text-primary font-semibold">
+                            Air Medical 24X7 helps arrange air ambulance services in Estonia for patients who need medical transportation within the country or to international destinations such as India, the UAE, the UK and Germany.
+                        </p>
+                        <p>
+                            We coordinate transfers from <strong class="text-primary font-bold">Tallinn, Tartu, Narva, P&auml;rnu, Kohtla-J&auml;rve, Kuressaare, Viljandi, Rakvere</strong> and surrounding areas.
+                        </p>
+                        <p>
+                            Depending on the patient's medical condition, travel may be arranged using a dedicated ICU air ambulance or a commercial flight with a medical escort or stretcher facility. Each case is reviewed to determine the appropriate travel arrangements.
+                        </p>
+                        <p>
+                            Our team coordinates with families, treating hospitals and receiving medical facilities to plan international patient transfers, medical evacuation and repatriation.
+                        </p>
                     </div>
                 </div>
+                <div class="ee-reveal lg:col-span-6" style="--d: 120ms">
+                    <div class="photo-card relative aspect-video bg-primary rounded-2xl overflow-hidden shadow-xl w-full ring-1 ring-outline-variant/10">
+                        <img class="w-full h-full object-cover"
+                            src="assets/air-ambulance-estonia-tallinn-stretcher-to-jet.webp"
+                            alt="Medical transport crew wheeling a patient on a stretcher with a cardiac monitor from a ground ambulance to an air ambulance jet at Tallinn Airport, Estonia" width="1600" height="900" loading="lazy" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- International Medical Evacuation from Estonia -->
+            <div class="ee-reveal ee-panel spot relative overflow-hidden mt-16 md:mt-24 p-6 md:p-10 lg:p-12 rounded-3xl bg-surface-container-low/70 ring-1 ring-outline-variant/10">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="ee-icon shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white text-secondary shadow-sm flex items-center justify-center" aria-hidden="true">
+                        <span class="material-symbols-outlined text-2xl md:text-3xl">public</span>
+                    </span>
+                    <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-primary tracking-tight">
+                        International Medical Evacuation from Estonia
+                    </h2>
+                </div>
+                <div class="max-w-4xl text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed space-y-4">
+                    <p>
+                        When a patient needs to travel abroad for further treatment or to return closer to family, medical transportation must be planned around their condition and care requirements.
+                    </p>
+                    <p>
+                        Air Medical 24X7 helps organise medical evacuation from Estonia, coordinating with the treating hospital, arranging suitable transportation and communicating with the receiving medical facility.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Types of Air Ambulance Services Available in Estonia -->
+            <div class="mt-16 md:mt-24">
+                <div class="ee-reveal max-w-4xl mx-auto text-center">
+                    <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-primary mb-4 tracking-tight">
+                        Types of Air Ambulance Services Available in Estonia
+                    </h2>
+                    <div class="text-on-surface-variant font-body text-[15px] md:text-base leading-relaxed space-y-4">
+                        <p>
+                            Not every patient requires the same level of medical support during a journey. Some may be suitable for a commercial flight with medical assistance, while others may need a dedicated aircraft with intensive care facilities.
+                        </p>
+                        <p>
+                            We help families understand the available options based on the patient's medical condition and travel requirements.
+                        </p>
+                    </div>
+                </div>
+                <ul class="ee-reveal grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 mt-8 md:mt-10">
+                <li class="ee-card spot relative overflow-hidden p-6 md:p-8 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm md:col-span-2">
+                    <span class="ee-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                        <span class="material-symbols-outlined text-2xl">monitor_heart</span>
+                    </span>
+                    <h3 class="font-headline text-lg md:text-xl font-extrabold text-primary leading-snug mb-3 pr-10">1. Dedicated ICU Air Ambulance</h3>
+                    <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>A dedicated ICU air ambulance may be suitable for patients who are too unwell to travel on a regular commercial flight and require continuous medical care during the journey.</p>
+                            <p>The aircraft is arranged with medical equipment and a specialist team appropriate to the patient's needs. Depending on the case, this may include:</p>
+                    </div>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+                        <li class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-low/70 ring-1 ring-outline-variant/10">
+                            <span class="material-symbols-outlined text-secondary text-xl mt-0.5" aria-hidden="true">check_circle</span>
+                            <span class="text-on-surface-variant font-body text-[15px] leading-snug">Intensive care monitoring equipment</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-low/70 ring-1 ring-outline-variant/10">
+                            <span class="material-symbols-outlined text-secondary text-xl mt-0.5" aria-hidden="true">check_circle</span>
+                            <span class="text-on-surface-variant font-body text-[15px] leading-snug">Ventilator and respiratory support</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-low/70 ring-1 ring-outline-variant/10">
+                            <span class="material-symbols-outlined text-secondary text-xl mt-0.5" aria-hidden="true">check_circle</span>
+                            <span class="text-on-surface-variant font-body text-[15px] leading-snug">Oxygen supply</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-low/70 ring-1 ring-outline-variant/10">
+                            <span class="material-symbols-outlined text-secondary text-xl mt-0.5" aria-hidden="true">check_circle</span>
+                            <span class="text-on-surface-variant font-body text-[15px] leading-snug">Infusion pumps</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-low/70 ring-1 ring-outline-variant/10">
+                            <span class="material-symbols-outlined text-secondary text-xl mt-0.5" aria-hidden="true">check_circle</span>
+                            <span class="text-on-surface-variant font-body text-[15px] leading-snug">Emergency medical equipment</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-low/70 ring-1 ring-outline-variant/10">
+                            <span class="material-symbols-outlined text-secondary text-xl mt-0.5" aria-hidden="true">check_circle</span>
+                            <span class="text-on-surface-variant font-body text-[15px] leading-snug">Critical care doctors and nurses</span>
+                        </li>
+                    </ul>
+                    <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3 mt-5">
+                        <p>Patients with serious cardiac or respiratory conditions, neurological complications or major injuries may be assessed for this type of transfer.</p>
+                        <p>The medical team and equipment required are determined by the patient's condition and clinical assessment.</p>
+                    </div>
+                </li>
+                <li class="ee-card spot relative overflow-hidden p-6 md:p-8 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                    <span class="ee-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                        <span class="material-symbols-outlined text-2xl">airline_seat_flat</span>
+                    </span>
+                    <h3 class="font-headline text-lg md:text-xl font-extrabold text-primary leading-snug mb-3 pr-10">2. Commercial Airline Stretcher Services</h3>
+                    <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>For patients who cannot sit upright but are medically stable enough to travel on a commercial aircraft, a stretcher arrangement may be considered.</p>
+                            <p>This option is subject to the airline's medical approval, stretcher availability and the patient's fitness to fly. A medical escort may also be required, depending on the patient's needs.</p>
+                    </div>
+                </li>
+                <li class="ee-card spot relative overflow-hidden p-6 md:p-8 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                    <span class="ee-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                        <span class="material-symbols-outlined text-2xl">medical_information</span>
+                    </span>
+                    <h3 class="font-headline text-lg md:text-xl font-extrabold text-primary leading-snug mb-3 pr-10">3. Medical Escort on Commercial Flights</h3>
+                    <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>A medical escort may be suitable for patients who can travel on a regular commercial flight but need medical supervision or assistance during the journey.</p>
+                            <p>This service may be considered for elderly patients, people recovering from surgery or illness, and patients returning home after hospital treatment.</p>
+                            <p>The escort may be a doctor or nurse, depending on the medical assessment and level of support required.</p>
+                    </div>
+                </li>
+                <li class="ee-card spot relative overflow-hidden p-6 md:p-8 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                    <span class="ee-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                        <span class="material-symbols-outlined text-2xl">ecg_heart</span>
+                    </span>
+                    <h3 class="font-headline text-lg md:text-xl font-extrabold text-primary leading-snug mb-3 pr-10">4. ECMO Air Ambulance Transfers</h3>
+                    <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>ECMO (Extracorporeal Membrane Oxygenation) provides temporary support to the heart and lungs when they cannot function adequately on their own. Transporting a patient receiving ECMO treatment requires specialised equipment, an experienced medical team and detailed coordination between hospitals.</p>
+                            <p>Before arranging an international ECMO transfer from Estonia, the patient's condition, equipment requirements and receiving hospital's capabilities must be assessed.</p>
+                            <p>Air Medical 24X7 can review requests for ECMO transfers, subject to medical suitability and operational availability.</p>
+                    </div>
+                </li>
+                <li class="ee-card spot relative overflow-hidden p-6 md:p-8 rounded-2xl bg-white ring-1 ring-outline-variant/15 shadow-sm">
+                    <span class="ee-icon w-11 h-11 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center mb-4" aria-hidden="true">
+                        <span class="material-symbols-outlined text-2xl">home_health</span>
+                    </span>
+                    <h3 class="font-headline text-lg md:text-xl font-extrabold text-primary leading-snug mb-3 pr-10">5. Medical Repatriation from Estonia</h3>
+                    <div class="text-on-surface-variant font-body text-[15px] leading-relaxed space-y-3">
+                            <p>A medical emergency or unexpected hospitalisation abroad can leave patients far from their families. When their condition allows them to travel, returning to their home country may be an important next step.</p>
+                            <p>Air Medical 24X7 helps coordinate medical repatriation from Estonia to the patient's home country. Depending on their condition, transportation may be arranged by dedicated air ambulance or commercial flight with a medical escort or stretcher facility.</p>
+                    </div>
+                </li>
+                </ul>
             </div>
         </div>
     </section>
@@ -895,9 +1105,10 @@
                 <!-- Photo (Air ambulance 24X7.jpeg) -->
                 <div class="scroll-reveal-right">
                     <div
-                        class="aspect-[16/10] bg-primary rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-700 group max-w-xl mx-auto lg:mx-0">
+                        class="aspect-video bg-primary rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-700 group max-w-xl mx-auto lg:mx-0">
                         <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            src="assets/Air ambulance 24X7.jpeg" alt="Air Ambulance Estonia Cost" />
+                            src="assets/air-ambulance-estonia-icu-medical-team-transfer.webp"
+                            alt="ICU medical team with a ventilated patient on a hospital bed, prepared for an air ambulance transfer from Estonia" width="1600" height="900" loading="lazy" />
                     </div>
                 </div>
             </div>
@@ -7305,6 +7516,126 @@
             });
         });
 
+
+        // Phones: show the hospital stats section (4 tiles) between the hero photo and the quote form.
+        // Desktop/tablet (and no-JS): it stays directly below the hero.
+        (function () {
+            var sec = document.getElementById('global-network-section');
+            var hero = document.getElementById('home');
+            var form = hero && hero.querySelector('.quote-form-mobile');
+            if (!sec || !hero || !form || !window.matchMedia) return;
+            var mq = window.matchMedia('(max-width: 768px)');
+            var photo = hero.querySelector('.hero-bg-mobile-top');
+            var headline = hero.querySelector('.hero-headline');
+            function fit() {
+                if (photo) photo.style.height = '';
+                if (!mq.matches || !photo) { sec.style.marginTop = ''; return; }
+                if (headline) {
+                    photo.style.height = Math.round(headline.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 20) + 'px';
+                }
+                sec.style.marginTop = '0px';
+                var gap = photo.offsetTop + photo.offsetHeight - (sec.getBoundingClientRect().top - hero.getBoundingClientRect().top);
+                sec.style.marginTop = Math.max(0, Math.round(gap)) + 'px';
+            }
+            function place() {
+                if (mq.matches) {
+                    if (sec.nextElementSibling !== form) form.parentNode.insertBefore(sec, form);
+                } else if (hero.nextElementSibling !== sec) {
+                    hero.insertAdjacentElement('afterend', sec);
+                }
+                fit();
+            }
+            place();
+            if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+            window.addEventListener('resize', fit);
+            window.addEventListener('load', fit);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        })();
+
+        // Pointer spotlight on the USA service cards
+        document.querySelectorAll('.spot').forEach(function (el) {
+            el.addEventListener('mousemove', function (e) {
+                var r = el.getBoundingClientRect();
+                el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+                el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+            });
+        });
+
+        // USA section: fade blocks up as they scroll into view
+        (function () {
+            var sec = document.getElementById('usa-air-ambulance');
+            if (!sec || !('IntersectionObserver' in window) ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var items = sec.querySelectorAll('.us-reveal');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) { en.target.classList.add('us-in'); io.unobserve(en.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            items.forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('us-in');
+                io.observe(el);
+            });
+            sec.classList.add('us-anim');
+        })();
+
+        // USA routes: tabs on desktop, single-open accordion on mobile
+        (function () {
+            var box = document.querySelector('[data-us-tabs]');
+            if (!box) return;
+            var btns = [].slice.call(box.querySelectorAll('.us-tab'));
+            var mq = window.matchMedia('(min-width: 1024px)');
+            function panel(b) { return document.getElementById(b.getAttribute('aria-controls')); }
+            function set(b, open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); panel(b).hidden = !open; }
+            function show(i) { btns.forEach(function (b, j) { set(b, j === i); }); }
+            btns.forEach(function (b, i) {
+                b.addEventListener('click', function () {
+                    if (mq.matches || b.getAttribute('aria-expanded') !== 'true') show(i); else set(b, false);
+                });
+                b.addEventListener('keydown', function (e) {
+                    if (!mq.matches) return;
+                    var n = null;
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % btns.length;
+                    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + btns.length) % btns.length;
+                    else if (e.key === 'Home') n = 0;
+                    else if (e.key === 'End') n = btns.length - 1;
+                    if (n !== null) { e.preventDefault(); show(n); btns[n].focus(); }
+                });
+            });
+            function sync() {
+                if (mq.matches && !btns.some(function (b) { return b.getAttribute('aria-expanded') === 'true'; })) show(0);
+            }
+            box.classList.add('us-tabs-on');
+            show(0);
+            if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+        })();
+
+        // Pointer spotlight on the Estonia service cards
+        document.querySelectorAll('.spot').forEach(function (el) {
+            el.addEventListener('mousemove', function (e) {
+                var r = el.getBoundingClientRect();
+                el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+                el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+            });
+        });
+
+        // Estonia section: fade blocks up as they scroll into view
+        (function () {
+            var sec = document.getElementById('ee-air-ambulance');
+            if (!sec || !('IntersectionObserver' in window) ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var items = sec.querySelectorAll('.ee-reveal');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) { en.target.classList.add('ee-in'); io.unobserve(en.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            items.forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('ee-in');
+                io.observe(el);
+            });
+            sec.classList.add('ee-anim');
+        })();
 
         // WhatsApp floating button scroll trigger
         document.addEventListener('DOMContentLoaded', function () {
