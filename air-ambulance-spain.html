@@ -457,6 +457,11 @@
             }
         }
 
+    
+        /* Spanish: longer footer link labels may wrap (English keeps them on one line) */
+        html[lang="es"] footer .xl\:whitespace-nowrap { white-space: normal; }
+        html[lang="es"] footer .xl\:flex-nowrap { flex-wrap: wrap; }
+        html[lang="es"] footer .xl\:flex-nowrap > * { white-space: nowrap; }
     </style>
 </head>
 
@@ -491,10 +496,9 @@
                 <a href="tel:+448002294751" onclick="return gtag_report_phone_conversion(this.href);"
                     class="flex items-center gap-1.5 md:gap-2 font-headline font-extrabold text-primary hover:text-secondary transition-all hover:scale-105 active:scale-95">
                     <span class="flex flex-col leading-tight">
-                        <span class="font-extrabold tracking-tight text-sm md:text-xl whitespace-nowrap">Toll Free</span>
-                        <span
-                            class="font-black text-[9px] md:text-[10px] uppercase tracking-widest text-on-surface-variant whitespace-nowrap">(All
-                            Europe)</span>
+                        <span id="nav-tollfree" class="font-extrabold tracking-tight text-sm md:text-xl whitespace-nowrap">Toll Free</span>
+                        <span id="nav-tollfree-area"
+                            class="font-black text-[9px] md:text-[10px] uppercase tracking-widest text-on-surface-variant whitespace-nowrap">(All Europe)</span>
                     </span>
                     <span class="material-symbols-outlined text-[#ff1744] text-lg md:text-2xl"
                         style="font-variation-settings: 'FILL' 0, 'wght' 800;">call</span>
@@ -552,7 +556,7 @@
                     class="quote-form-mobile p-6 md:p-10 bg-white rounded-3xl shadow-2xl w-full lg:w-[45%] lg:max-w-md">
                         <div class="mb-5 text-center">
                             <h3 id="form-heading" class="font-headline text-lg sm:text-xl font-extrabold text-primary mb-1">
-                                Request an Air Ambulance Quote
+                                Get Assistance for Your Patient Transfer
                             </h3>
                             <p id="form-subheading" class="text-slate-500 text-[10px] sm:text-[11px] font-semibold leading-normal">
                                 No obligation &bull; Confidential assessment &bull; Response within 30 minutes
@@ -1256,7 +1260,7 @@
                     class="w-full px-6 py-5 flex items-center justify-between bg-slate-50/50 hover:bg-slate-50 transition-colors text-left focus:outline-none group"
                     onclick="toggleRegion('asia')">
                     <span
-                        class="font-headline text-base md:text-lg font-black text-primary uppercase tracking-wide">Asia & Subcontinent Routes</span>
+                        id="region-title-asia" class="font-headline text-base md:text-lg font-black text-primary uppercase tracking-wide">Asia & Subcontinent Routes</span>
                     <span
                         class="material-symbols-outlined text-secondary text-2xl transform transition-transform duration-300 ease-in-out"
                         id="icon-region-asia">keyboard_arrow_down</span>
@@ -1728,7 +1732,7 @@
                     class="w-full px-6 py-5 flex items-center justify-between bg-slate-50/50 hover:bg-slate-50 transition-colors text-left focus:outline-none group"
                     onclick="toggleRegion('middle-east')">
                     <span
-                        class="font-headline text-base md:text-lg font-black text-primary uppercase tracking-wide">Middle East & Central Asia Routes</span>
+                        id="region-title-middle-east" class="font-headline text-base md:text-lg font-black text-primary uppercase tracking-wide">Middle East & Central Asia Routes</span>
                     <span
                         class="material-symbols-outlined text-secondary text-2xl transform transition-transform duration-300 ease-in-out"
                         id="icon-region-middle-east">keyboard_arrow_down</span>
@@ -2050,7 +2054,7 @@
                     class="w-full px-6 py-5 flex items-center justify-between bg-slate-50/50 hover:bg-slate-50 transition-colors text-left focus:outline-none group"
                     onclick="toggleRegion('europe-usa')">
                     <span
-                        class="font-headline text-base md:text-lg font-black text-primary uppercase tracking-wide">USA, Canada & Europe Routes</span>
+                        id="region-title-europe-usa" class="font-headline text-base md:text-lg font-black text-primary uppercase tracking-wide">USA, Canada & Europe Routes</span>
                     <span
                         class="material-symbols-outlined text-secondary text-2xl transform transition-transform duration-300 ease-in-out"
                         id="icon-region-europe-usa">keyboard_arrow_down</span>
@@ -5272,7 +5276,7 @@
                     class="w-full px-6 py-5 flex items-center justify-between bg-slate-50/50 hover:bg-slate-50 transition-colors text-left focus:outline-none group"
                     onclick="toggleRegion('africa')">
                     <span
-                        class="font-headline text-base md:text-lg font-black text-primary uppercase tracking-wide">Africa Routes</span>
+                        id="region-title-africa" class="font-headline text-base md:text-lg font-black text-primary uppercase tracking-wide">Africa Routes</span>
                     <span
                         class="material-symbols-outlined text-secondary text-2xl transform transition-transform duration-300 ease-in-out"
                         id="icon-region-africa">keyboard_arrow_down</span>
@@ -5742,8 +5746,7 @@
                             <h3 id="svc-card1-title" class="font-headline text-2xl font-bold mb-3">Air Ambulance</h3>
                             <p id="svc-card1-desc" class="text-white/80 text-sm leading-relaxed mb-6">ICU-equipped aircraft with FAA-approved life support and a dedicated medical crew - safe, end-to-end transfer of critical patients across international borders, bed to bed.</p>
                             <a href="https://wa.me/16593005200?text=I%20need%20Assistance%20with%20Patient%20Air%20Transfer.%20Please%20Assist!"
-                                class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get
-                                Quote</a>
+                                id="svc-card1-btn" class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get Quote</a>
                         </div>
                     </div>
 
@@ -5759,8 +5762,7 @@
                             <h3 id="svc-card2-title" class="font-headline text-2xl font-bold mb-3">Airline Stretcher Services</h3>
                             <p id="svc-card2-desc" class="text-white/80 text-sm leading-relaxed mb-6">A cost-effective stretcher arrangement on commercial flights, equipped with onboard oxygen, continuous monitoring, and trained medical supervision throughout the journey.</p>
                             <a href="https://wa.me/16593005200?text=I%20need%20Assistance%20with%20Patient%20Air%20Transfer.%20Please%20Assist!"
-                                class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get
-                                Quote</a>
+                                id="svc-card2-btn" class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get Quote</a>
                         </div>
                     </div>
 
@@ -5776,8 +5778,7 @@
                             <h3 id="svc-card3-title" class="font-headline text-2xl font-bold mb-3">Flight Medical Escort Services</h3>
                             <p id="svc-card3-desc" class="text-white/80 text-sm leading-relaxed mb-6">A qualified doctor or paramedic accompanies the patient on a scheduled flight, ensuring professional care, medication, and monitoring from departure to arrival.</p>
                             <a href="https://wa.me/16593005200?text=I%20need%20Assistance%20with%20Patient%20Air%20Transfer.%20Please%20Assist!"
-                                class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get
-                                Quote</a>
+                                id="svc-card3-btn" class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get Quote</a>
                         </div>
                     </div>
 
@@ -5793,8 +5794,7 @@
                             <h3 id="svc-card4-title" class="font-headline text-2xl font-bold mb-3">ECMO Transfer Services</h3>
                             <p id="svc-card4-desc" class="text-white/80 text-sm leading-relaxed mb-6">Specialized transport for the most critical cardiac and respiratory cases, with an ECMO-trained team delivering uninterrupted life support at altitude.</p>
                             <a href="https://wa.me/16593005200?text=I%20need%20Assistance%20with%20Patient%20Air%20Transfer.%20Please%20Assist!"
-                                class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get
-                                Quote</a>
+                                id="svc-card4-btn" class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get Quote</a>
                         </div>
                     </div>
 
@@ -5810,8 +5810,7 @@
                             <h3 id="svc-card5-title" class="font-headline text-2xl font-bold mb-3">Organ Transplant Assistance</h3>
                             <p id="svc-card5-desc" class="text-white/80 text-sm leading-relaxed mb-6">Time-critical transport of organs and surgical teams with green-corridor priority and precise, zero-delay coordination across every mission.</p>
                             <a href="https://wa.me/16593005200?text=I%20need%20Assistance%20with%20Patient%20Air%20Transfer.%20Please%20Assist!"
-                                class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get
-                                Quote</a>
+                                id="svc-card5-btn" class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get Quote</a>
                         </div>
                     </div>
 
@@ -5827,8 +5826,7 @@
                             <h3 id="svc-card6-title" class="font-headline text-2xl font-bold mb-3">Medical Tourism</h3>
                             <p id="svc-card6-desc" class="text-white/80 text-sm leading-relaxed mb-6">Seamless coordination for patients travelling to India or other countries for specialized treatment - including hospital liaison, scheduling, visa assistance, and complete medical travel support.</p>
                             <a href="https://wa.me/16593005200?text=I%20need%20Assistance%20with%20Patient%20Air%20Transfer.%20Please%20Assist!"
-                                class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get
-                                Quote</a>
+                                id="svc-card6-btn" class="px-7 py-3 bg-secondary text-white rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg inline-block" rel="noopener noreferrer nofollow">Get Quote</a>
                         </div>
                     </div>
                 </div>
@@ -6464,171 +6462,291 @@
     <!-- SECTION END: FAQ Accordion -->
 
     <!-- Footer -->
-    <footer class="bg-[#001c37] text-white py-10 px-6 md:px-12 relative overflow-hidden text-sm">
+    <footer class="bg-[#001c37] text-white pt-14 md:pt-16 pb-8 px-6 md:px-12 relative overflow-hidden text-sm">
         <div class="absolute inset-0 bg-gradient-to-t from-secondary/5 to-transparent pointer-events-none"></div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 max-w-7xl mx-auto relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1.25fr_1.1fr_1fr_1.05fr] gap-10 xl:gap-12 max-w-7xl mx-auto relative z-10">
             <div class="scroll-reveal-up">
-                <div class="flex justify-between items-center mb-4">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
                     <a href="https://airmedical24x7.com/"
                         class="flex items-center gap-3 group cursor-pointer hover:opacity-80 transition-opacity">
                         <img src="assets/air-medical-logo.png"
                             alt="Air Medical Spain &ndash; Air Ambulance Service in Spain"
-                            class="h-12 w-auto object-contain brightness-0 invert" />
+                            class="h-12 w-auto object-contain brightness-0 invert -ml-[10px]" />
                     </a>
-                    <a href="tel:+448002294751"
-                        class="flex items-center gap-1.5 md:hidden font-headline font-extrabold text-white hover:text-secondary transition-all hover:scale-105 active:scale-95">
-                        <span class="material-symbols-outlined text-[#ff1744] text-2xl font-bold"
-                            style="font-variation-settings: 'FILL' 0, 'wght' 600;">call</span>
-                        <span class="text-base tracking-tight">+44 800 229 4751</span>
+                    <a href="tel:+448002294751" onclick="return gtag_report_phone_conversion(this.href);"
+                        class="md:hidden flex items-stretch bg-white border-2 border-[#ff1744] rounded-[10px] overflow-hidden shrink-0">
+                        <span class="flex items-center bg-[#ff1744] pl-2.5 pr-4 shrink-0 [clip-path:polygon(0_0,100%_0,72%_100%,0_100%)]">
+                            <span class="material-symbols-outlined text-white text-xl leading-none"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">phone_in_talk</span>
+                        </span>
+                        <span class="flex flex-col justify-center py-1.5 pr-3 pl-0.5">
+                            <span class="text-slate-600 text-[9px] font-extrabold uppercase tracking-[0.14em] leading-none mb-0.5" id="ft-tollfree-m">Toll Free</span>
+                            <span class="font-headline text-[15px] font-black text-[#0b1f3a] tracking-tight leading-tight whitespace-nowrap">+44 800 229 4751</span>
+                        </span>
                     </a>
                 </div>
-                <p class="text-white font-black uppercase tracking-widest text-[9px] mb-2 leading-relaxed">
-                    Air Medical 24X7 &mdash; Global Air Ambulance Services
-                </p>
-                <p class="text-white text-xs mb-6 leading-relaxed">
-                    Trusted worldwide for safe, precise, and reliable medical evacuation.
-                    Available 24X7. </p>
+                <!-- About Us -->
+                <h5 class="inline-block font-headline text-base md:text-lg font-extrabold uppercase tracking-tight text-[#ff1744] pb-1 mb-5 border-b-[3px] border-[#3d55a8]"><span id="ft-about-title">About the Company &ndash;</span> <span class="whitespace-nowrap">Air Medical 24X7</span></h5>
+                <p id="ft-about-text" class="text-white text-sm md:text-[15px] leading-relaxed">
+                    Air Medical 24X7 coordinates domestic and international air ambulance services, medical
+                    evacuations, and patient repatriations. We arrange safe, carefully planned medical transfers
+                    for patients requiring specialised treatment, continued care, or assistance returning home.
+                    Through close coordination with families, hospitals, airlines, and medical professionals, we
+                    provide reliable, compassionate, and personalised support throughout every stage of the
+                    journey.</p>
+                <!-- Emails -->
+                <div class="flex flex-col gap-2 mt-6 text-sm md:text-[15px]">
+                    <a href="mailto:gcc@airmedical24x7.com" class="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-[#ff1744] text-xl"
+                            style="font-variation-settings: 'FILL' 1, 'wght' 500;">mail</span>gcc@airmedical24x7.com</a>
+                    <a href="mailto:info@airmedical24x7.com" class="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-[#ff1744] text-xl"
+                            style="font-variation-settings: 'FILL' 1, 'wght' 500;">mail</span>info@airmedical24x7.com</a>
+                </div>
+                <!-- Follow Us -->
+                <h5 id="ft-follow" class="font-headline text-sm md:text-base font-extrabold uppercase tracking-tight text-[#ff1744] mt-7 mb-4">Follow Us</h5>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="https://www.facebook.com/airmedical24x7/" aria-label="Facebook" rel="noopener noreferrer nofollow"
+                        class="w-11 h-11 rounded-[50%] border border-white/20 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#ff1744] hover:border-[#ff1744] transition-colors duration-300">
+                        <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" /></svg>
+                    </a>
+                    <a href="https://www.instagram.com/airmedical24x7/" aria-label="Instagram" rel="noopener noreferrer nofollow"
+                        class="w-11 h-11 rounded-[50%] border border-white/20 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#ff1744] hover:border-[#ff1744] transition-colors duration-300">
+                        <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
+                    </a>
+                    <a href="https://in.linkedin.com/company/airmedical24x7" aria-label="LinkedIn"
+                        class="w-11 h-11 rounded-[50%] border border-white/20 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#ff1744] hover:border-[#ff1744] transition-colors duration-300">
+                        <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
+                    </a>
+                    <a href="https://x.com/airmedical24x7" aria-label="X" rel="noopener noreferrer nofollow"
+                        class="w-11 h-11 rounded-[50%] border border-white/20 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#ff1744] hover:border-[#ff1744] transition-colors duration-300">
+                        <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.045 4.126H5.078z" /></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@airmedical24X7" aria-label="YouTube" rel="noopener noreferrer nofollow"
+                        class="w-11 h-11 rounded-[50%] border border-white/20 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#ff1744] hover:border-[#ff1744] transition-colors duration-300">
+                        <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
+                    </a>
+                </div>
             </div>
 
-            <!-- Column 2 (Center) -->
-            <div class="scroll-reveal-up delay-100 flex flex-col items-center">
-                <h5 class="text-sm font-black uppercase tracking-[0.2em] mb-4 text-white w-full text-center">
-                    Global Helpline Numbers</h5>
-                                <div class="inline-flex flex-col gap-2.5 text-[13px] font-semibold">
-                    <a href="tel:+18335186535" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">USA</span>
-                        <span class="font-mono text-[13px] tracking-wide">+1 833-518-6535</span>
-                    </a>
-                    <a href="tel:+9718000160098" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">UAE</span>
-                        <span class="font-mono text-[13px] tracking-wide">+971 800 016 0098</span>
-                    </a>
-                    <a href="tel:0008000504740" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">India</span>
-                        <span class="font-mono text-[13px] tracking-wide">000-800-050-4740</span>
-                    </a>
-                    <a href="tel:+18337257598" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Canada</span>
-                        <span class="font-mono text-[13px] tracking-wide">+1 833-725-7598</span>
-                    </a>
-                    <a href="tel:+8412032123" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Vietnam</span>
-                        <span class="font-mono text-[13px] tracking-wide">+84 1203 2123</span>
-                    </a>
-                    <a href="tel:+63180015500181" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Philippines</span>
-                        <span class="font-mono text-[13px] tracking-wide">+63 1800 1 550 0181</span>
-                    </a>
-                    <a href="tel:+2484632054" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Seychelles</span>
-                        <span class="font-mono text-[13px] tracking-wide">+248 4 632 054</span>
-                    </a>
-                    <a href="tel:+27800010868" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">South Africa</span>
-                        <span class="font-mono text-[13px] tracking-wide">+27 80 001 0868</span>
-                    </a>
-                    <a href="tel:+255800120158" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Tanzania</span>
-                        <span class="font-mono text-[13px] tracking-wide">+255 800 12 0158</span>
-                    </a>
-                    <a href="tel:+908006213131" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Turkey</span>
-                        <span class="font-mono text-[13px] tracking-wide">+90 800 621 3131</span>
-                    </a>
-                    <a href="tel:+818001705180" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Japan</span>
-                        <span class="font-mono text-[13px] tracking-wide">+81 800-170-5180</span>
-                    </a>
-                    <a href="tel:+254800230119" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Kenya</span>
-                        <span class="font-mono text-[13px] tracking-wide">+254 800 230 119</span>
-                    </a>
-                    <a href="tel:+9668001010817" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Saudi Arabia</span>
-                        <span class="font-mono text-[13px] tracking-wide">+966 800 101 0817</span>
-                    </a>
-                </div>
-</div>
+            <!-- Column 2: Global Helpline Numbers -->
+            <div class="scroll-reveal-up">
+                <h5 id="ft-helpline-title" class="inline-block font-headline text-base md:text-lg font-extrabold uppercase tracking-tight text-[#ff1744] pb-1 mb-5 border-b-[3px] border-[#3d55a8]">Global Helpline Numbers</h5>
+                <ul class="flex flex-col gap-2">
+                    <li>
+                        <a href="tel:+18335186535" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold" id="ft-c-usa">USA:</span>
+                                <span class="text-[15px] whitespace-nowrap">+1 833-518-6535</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+9718000160098" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold" id="ft-c-uae">UAE:</span>
+                                <span class="text-[15px] whitespace-nowrap">+971 800 016 0098</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:0008000504740" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">India:</span>
+                                <span class="text-[15px] whitespace-nowrap">000-800-050-4740</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+18337257598" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold" id="ft-c-canada">Canada:</span>
+                                <span class="text-[15px] whitespace-nowrap">+1 833-725-7598</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+8412032123" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Vietnam:</span>
+                                <span class="text-[15px] whitespace-nowrap">+84 1203 2123</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+63180015500181" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold" id="ft-c-philippines">Philippines:</span>
+                                <span class="text-[15px] whitespace-nowrap">+63 1800 1 550 0181</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+2484632054" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Seychelles:</span>
+                                <span class="text-[15px] whitespace-nowrap">+248 4 632 054</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+27800010868" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold" id="ft-c-south-africa">South Africa:</span>
+                                <span class="text-[15px] whitespace-nowrap">+27 80 001 0868</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+255800120158" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Tanzania:</span>
+                                <span class="text-[15px] whitespace-nowrap">+255 800 12 0158</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+908006213131" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold" id="ft-c-turkey">Turkey:</span>
+                                <span class="text-[15px] whitespace-nowrap">+90 800 621 3131</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+818001705180" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold" id="ft-c-japan">Japan:</span>
+                                <span class="text-[15px] whitespace-nowrap">+81 800-170-5180</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+254800230119" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold" id="ft-c-kenya">Kenya:</span>
+                                <span class="text-[15px] whitespace-nowrap">+254 800 230 119</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+9668001010817" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold" id="ft-c-saudi-arabia">Saudi Arabia:</span>
+                                <span class="text-[15px] whitespace-nowrap">+966 800 101 0817</span></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
 
-            <!-- Column 3 (Right) -->
-            <div class="scroll-reveal-up delay-200 text-center md:text-right">
-                <h5 class="text-sm md:text-base font-extrabold uppercase tracking-[0.2em] mb-4 text-white">24X7 Spain Emergency Helpline</h5>
-                <a href="tel:+448002294751" onclick="return gtag_report_phone_conversion(this.href);"
-                    class="font-headline text-xl font-black text-white hover:text-secondary mb-4 flex items-center justify-center md:justify-end gap-1.5 tracking-tighter whitespace-nowrap">
-                    Toll Free
-                    <span class="material-symbols-outlined text-[#ff1744] text-lg md:text-xl"
-                        style="font-variation-settings: 'FILL' 0, 'wght' 800;">call</span>
-                    +44 800 229 4751
-                </a>
-                <div class="flex justify-center md:justify-end items-center gap-6 mt-6">
-                    <!-- Social Media Links -->
-                    <a href="https://www.youtube.com/@airmedical24X7"
-                        class="text-slate-500 hover:text-white transition-all duration-300 transform hover:scale-110" rel="noopener noreferrer nofollow">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                        </svg>
-                    </a>
-                    <a href="https://www.facebook.com/airmedical24x7/"
-                        class="text-slate-500 hover:text-white transition-all duration-300 transform hover:scale-110" rel="noopener noreferrer nofollow">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-                        </svg>
-                    </a>
-                    <a href="https://www.instagram.com/airmedical24x7/"
-                        class="text-slate-500 hover:text-white transition-all duration-300 transform hover:scale-110" rel="noopener noreferrer nofollow">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                        </svg>
-                    </a>
-                    <a href="https://in.linkedin.com/company/airmedical24x7"
-                        class="text-slate-500 hover:text-white transition-all duration-300 transform hover:scale-110">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
-                    </a>
-                    <a href="https://x.com/airmedical24x7"
-                        class="text-slate-500 hover:text-white transition-all duration-300 transform hover:scale-110" rel="noopener noreferrer nofollow">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.045 4.126H5.078z" />
-                        </svg>
-                    </a>
-                </div>
+            <!-- Column 3: Popular Links -->
+            <div class="scroll-reveal-up">
+                <h5 id="ft-popular-title" class="inline-block font-headline text-base md:text-lg font-extrabold uppercase tracking-tight text-[#ff1744] pb-1 mb-5 border-b-[3px] border-[#3d55a8]">Popular Links</h5>
+                <ul class="flex flex-col gap-3 text-[15px]">
+                    <li>
+                        <a href="https://airmedical24x7.com/air-ambulance" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-1">Air Ambulance</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/airline-stretcher-services" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-2">Airline Stretcher Services</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/flight-medical-escort-services" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-3">Flight Medical Escort Services</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/ECMO-transfer" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-4">ECMO Transfer Services</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/organ-transplant-assistance" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-5">Organ Transplant Assistance</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/medical-tourism" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-6">Medical Tourism</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/medical-travel-assistance" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-7">Medical Travel Assistance</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/home-health-care" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-8">Home Health Care</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/hospital-acceptance" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-9">Hospital Acceptance</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/doctor-appointment" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-10">Doctor Appointment</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/second-opinion-services" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-11">Second Opinion Services</span></a>
+                    </li>
+                </ul>
+            </div>
 
-                <!-- Global Offices -->
-                <div class="mt-5 border-t border-white/5 pt-4 text-center md:text-right">
-                    <h5 class="text-[10px] font-black uppercase tracking-[0.2em] mb-4 text-slate-500">Global Office</h5>
-                    <div class="grid grid-cols-1 gap-3">
-                        <div>
-                            <p class="text-white font-bold text-[9px] uppercase tracking-widest mb-1">Dubai, UAE</p>
-                            <p class="text-slate-400 text-[10px] leading-tight max-w-xs ml-auto mr-auto md:mr-0">310
-                                Garhoud Community Near Dubai International Airport Terminal-1, P.O. Box : 29086 Dubai
-                                &ndash; (U.A.E)</p>
-                        </div>
-                    </div>
+            <!-- Column 4: Quick Links + Spain Emergency Helpline -->
+            <div class="scroll-reveal-up">
+                <h5 id="ft-quick-title" class="inline-block font-headline text-base md:text-lg font-extrabold uppercase tracking-tight text-[#ff1744] pb-1 mb-5 border-b-[3px] border-[#3d55a8]">Quick Links</h5>
+                <ul class="flex flex-col gap-3 text-[15px] md:mb-10">
+                    <li>
+                        <a href="https://airmedical24x7.com/" class="group flex items-center gap-2 leading-6 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-12">Home</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/about-us" class="group flex items-center gap-2 leading-6 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-13">About Us</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/blogs" class="group flex items-center gap-2 leading-6 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-14">Latest Blogs</span></a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/countries" class="group flex items-center gap-2 leading-6 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span><span id="ft-link-15">Global Pages</span></a>
+                    </li>
+                </ul>
+                <div class="hidden md:block">
+                    <h5 class="font-headline text-lg md:text-xl font-extrabold text-white leading-snug tracking-tight">
+                        <span class="inline-block bg-[#ff1744] text-white rounded-md px-2 py-0.5 mr-1">24X7</span>
+                        <span id="ft-es-helpline">Spain Emergency Helpline</span></h5>
+                    <span class="block w-14 h-[3px] bg-[#ff1744] rounded-[2px] mt-3 mb-5"></span>
+                    <a href="tel:+448002294751" onclick="return gtag_report_phone_conversion(this.href);"
+                        class="group flex items-stretch bg-white border-2 border-[#ff1744] rounded-[10px] overflow-hidden hover:shadow-[0_6px_20px_rgba(255,23,68,0.25)] transition-shadow duration-300">
+                        <span class="flex items-center bg-[#ff1744] pl-4 pr-6 shrink-0 [clip-path:polygon(0_0,100%_0,72%_100%,0_100%)]">
+                            <span class="material-symbols-outlined text-white text-[26px] leading-none"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">phone_in_talk</span>
+                        </span>
+                        <span class="flex flex-col justify-center py-2.5 pr-5 pl-0.5 min-w-0">
+                            <span class="text-slate-600 text-[11px] font-extrabold uppercase tracking-[0.14em] leading-none mb-1" id="ft-tollfree-d">Toll Free</span>
+                            <span class="font-headline text-lg xl:text-xl font-black text-[#0b1f3a] tracking-tight leading-tight whitespace-nowrap">+44 800 229 4751</span>
+                        </span>
+                    </a>
                 </div>
             </div>
         </div>
 
         <div
-            class="max-w-7xl mx-auto mt-6 pt-4 border-t border-white/5 relative z-10 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
+            class="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/10 relative z-10 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
             <!-- Left spacer (desktop only) to center the payment methods -->
             <div class="hidden md:block md:w-1/3"></div>
 
@@ -6644,14 +6762,14 @@
 
             <!-- Right: Copyright and links (Right Corner on Desktop) -->
             <div
-                class="text-slate-500 text-[10px] font-label text-center md:text-right order-2 md:order-3 mt-2 md:mt-0 flex flex-wrap justify-center md:justify-end items-center gap-3 md:w-1/3">
-                <span>&copy; Air Medical 24X7. All Rights Reserved.</span>
+                class="text-slate-400 text-[11px] font-label text-center md:text-right order-2 md:order-3 mt-2 md:mt-0 flex flex-wrap xl:flex-nowrap xl:whitespace-nowrap justify-center md:justify-end items-center gap-x-2.5 gap-y-1 md:w-1/3">
+                <span id="ft-copyright">&copy; Air Medical 24X7. All Rights Reserved.</span>
                 <span class="hidden md:inline text-slate-600">|</span>
                 <a href="https://airmedical24x7.com/privacy-policy"
-                    class="hover:text-secondary transition-colors">Privacy Policy</a>
+                    id="ft-privacy" class="hover:text-secondary transition-colors">Privacy Policy</a>
                 <span class="hidden md:inline text-slate-600">|</span>
                 <a href="https://airmedical24x7.com/terms-and-conditions"
-                    class="hover:text-secondary transition-colors">Terms of Use</a>
+                    id="ft-terms" class="hover:text-secondary transition-colors">Terms of Use</a>
             </div>
         </div>
     </footer>
@@ -6819,21 +6937,31 @@
             // ─────────────────────────────────────────────────────────────────
             const translations = [
 
+                // Top bar: toll-free label
+                { sel: '#nav-tollfree',      en: 'Toll Free',    es: 'Llamada gratuita' },
+                { sel: '#nav-tollfree-area', en: '(All Europe)', es: '(Toda Europa)' },
+
                 // Section 6: Global Air Ambulance Service Carousel
                 { sel: '#services-carousel-title', en: 'Global Air Ambulance Service – Emergency Medical Evacuation 24X7', es: 'Servicio de Ambulancia Aérea Global – Evacuación Médica de Emergencia 24X7' },
                 { sel: '#services-carousel-desc',  en: 'Seamless air ambulance and medical evacuation services, delivering end-to-end patient transfer across more than 100 countries - managed with precision from the first call to final admission.', es: 'Servicios de ambulancia aérea y evacuación médica fluidos y coordinados, ofreciendo traslados de pacientes de extremo a extremo en más de 100 países, gestionados con precisión desde la primera llamada hasta la admisión final.' },
                 { sel: '#svc-card1-title', en: 'Air Ambulance', es: 'Ambulancia Aérea UCI' },
                 { sel: '#svc-card1-desc', en: 'ICU-equipped aircraft with FAA-approved life support and a dedicated medical crew - safe, end-to-end transfer of critical patients across international borders, bed to bed.', es: 'Aviones equipados con UCI, sistemas de soporte vital aprobados por la FAA y un equipo médico dedicado: traslado seguro e integral de pacientes críticos a través de fronteras internacionales, de cama a cama.' },
+                { sel: '#svc-card1-btn', en: 'Get Quote', es: 'Solicitar presupuesto' },
                 { sel: '#svc-card2-title', en: 'Airline Stretcher Services', es: 'Camilla en Aerolínea Comercial' },
                 { sel: '#svc-card2-desc', en: 'A cost-effective stretcher arrangement on commercial flights, equipped with onboard oxygen, continuous monitoring, and trained medical supervision throughout the journey.', es: 'Una solución de camilla rentable en vuelos comerciales, equipada con oxígeno a bordo, monitoreo continuo y supervisión médica especializada durante todo el viaje.' },
+                { sel: '#svc-card2-btn', en: 'Get Quote', es: 'Solicitar presupuesto' },
                 { sel: '#svc-card3-title', en: 'Flight Medical Escort Services', es: 'Escolta Médica en Vuelo' },
                 { sel: '#svc-card3-desc', en: 'A qualified doctor or paramedic accompanies the patient on a scheduled flight, ensuring professional care, medication, and monitoring from departure to arrival.', es: 'Un médico o paramédico cualificado acompaña al paciente durante un vuelo regular, garantizando atención médica profesional, administración de medicamentos y monitoreo desde la salida hasta la llegada.' },
+                { sel: '#svc-card3-btn', en: 'Get Quote', es: 'Solicitar presupuesto' },
                 { sel: '#svc-card4-title', en: 'ECMO Transfer Services', es: 'Traslado ECMO' },
                 { sel: '#svc-card4-desc', en: 'Specialized transport for the most critical cardiac and respiratory cases, with an ECMO-trained team delivering uninterrupted life support at altitude.', es: 'Transporte especializado para los casos cardíacos y respiratorios más críticos, con un equipo capacitado en ECMO que proporciona soporte vital ininterrumpido durante el vuelo.' },
+                { sel: '#svc-card4-btn', en: 'Get Quote', es: 'Solicitar presupuesto' },
                 { sel: '#svc-card5-title', en: 'Organ Transplant Assistance', es: 'Transporte de Órganos y Equipo Quirúrgico' },
                 { sel: '#svc-card5-desc', en: 'Time-critical transport of organs and surgical teams with green-corridor priority and precise, zero-delay coordination across every mission.', es: 'Transporte urgente de órganos y equipos quirúrgicos con prioridad de corredor verde y una coordinación precisa y sin demoras en cada misión.' },
+                { sel: '#svc-card5-btn', en: 'Get Quote', es: 'Solicitar presupuesto' },
                 { sel: '#svc-card6-title', en: 'Medical Tourism', es: 'Coordinación de Viajes Médicos' },
                 { sel: '#svc-card6-desc', en: 'Seamless coordination for patients travelling to India or other countries for specialized treatment - including hospital liaison, scheduling, visa assistance, and complete medical travel support.', es: 'Coordinación integral para pacientes que viajan a la India u otros países para recibir tratamiento especializado, incluyendo la coordinación con hospitales, programación, asistencia con visados y apoyo integral para viajes médicos.' },
+                { sel: '#svc-card6-btn', en: 'Get Quote', es: 'Solicitar presupuesto' },
 
                 // Section 7: Why Families in Spain Rely on Air Medical 24X7
                 { sel: '#why-spain-title',    en: 'Why Families in Spain Rely on Air Medical 24X7', es: '¿Por qué las familias en España confían en Air Medical 24X7?' },
@@ -6876,8 +7004,8 @@
 
                 // ── Hero Right Panel: Quote Form ──────────────────────────────
                 { sel: '#form-heading',
-                  en: 'Request an Air Ambulance Quote',
-                  es: 'Solicitar Presupuesto de Ambulancia Aérea' },
+                  en: 'Get Assistance for Your Patient Transfer',
+                  es: 'Obtenga Asistencia para el Traslado de su Paciente' },
                 { sel: '#form-subheading',
                   en: 'No obligation • Confidential assessment • Response within 30 minutes',
                   es: 'Sin compromiso • Evaluación confidencial • Respuesta en 30 minutos' },
@@ -6931,7 +7059,7 @@
                 { sel: '#step3-title', en: 'Clearance & Coordination',   es: 'Permisos y Coordinación' },
                 { sel: '#step3-desc', en: 'We secure fast permits, international clearances, and coordinate hospital beds.', es: 'Obtenemos permisos rápidos, autorizaciones internacionales y coordinamos camas hospitalarias.' },
                 { sel: '#step4-title', en: 'Bed-to-Bed Transfer',        es: 'Traslado Cama a Cama' },
-                { sel: '#step4-desc', en: 'ICU flight transfer and fully managed medical ground ambulance supervision.', es: 'Traslado en vuelo UCI y supervisión completa de ambulancia terrestre médica.' },
+                { sel: '#step4-desc', en: 'ICU flight transfer and fully managed medical ground ambulance supervision.', es: 'Traslado en avión medicalizado con equipamiento de UCI y supervisión completa en ambulancia terrestre.' },
                 { sel: '#step5-title', en: 'Safe Arrival',               es: 'Llegada Segura' },
                 { sel: '#step5-desc', en: "Direct handover of the patient to the receiving hospital's medical team.", es: 'Entrega directa del paciente al equipo médico del hospital receptor.' },
 
@@ -6939,13 +7067,13 @@
                 { sel: '#cost-badge',    en: 'Transparent Pricing',      es: 'Precios Transparentes' },
                 { sel: '#cost-heading',
                   en: 'Air Ambulance & Airline Stretcher Costs from Spain',
-                  es: 'Costes de Ambulancia Aérea y Camilla en Avión desde España' },
+                  es: 'Costes de Ambulancia Aérea y Camilla en Vuelo Comercial desde España.' },
                 { sel: '#cost-p1',
                   en: 'The cost of medical repatriation from Spain depends on the chosen transport configuration, the destination, and the level of ICU care required. We provide tailored medical transit options ranging from Dedicated ICU Air Ambulances for critical patients to highly cost-effective Commercial Airline Stretcher Services and Flight Medical Escorts for stable individuals. Every mission is custom-planned to align perfectly with the patient\'s precise medical needs.',
-                  es: 'El coste de la repatriación médica desde España depende de la configuración de transporte elegida, el destino y el nivel de cuidados UCI necesarios. Ofrecemos opciones de tránsito médico personalizadas, desde Ambulancias Aéreas UCI dedicadas para pacientes críticos hasta Servicios de Camilla en Avión Comercial y Escoltas Médicos de Vuelo para personas estables, todo ello a precios muy competitivos.' },
+                  es: 'El coste de la repatriación médica desde España depende de la configuración de transporte elegida, el destino y el nivel de cuidados intensivos necesarios. Ofrecemos opciones de tránsito médico personalizadas, desde Ambulancias Aéreas con configuración de Unidad de Cuidados Intensivos para pacientes críticos hasta Servicios de Camilla en Avión Comercial y Escoltas Médicos de Vuelo para personas estables, todo ello a precios muy competitivos.' },
                 { sel: '#cost-p2',
                   en: 'We deliver fully transparent, all-inclusive pricing for all international medical evacuations from Spain, with absolutely no hidden fees.',
-                  es: 'Ofrecemos precios totalmente transparentes e integrales para todas las evacuaciones médicas internacionales desde España, sin cargos ocultos.' },
+                  es: 'Ofrecemos precios totalmente transparentes e integrales para todas las evacuaciones médicas internacionales desde y hacia España, sin cargos ocultos.' },
                 { sel: '#cost-p3',
                   en: 'We provide medical transfers from major cities in Spain, including Madrid, Barcelona, Valencia, Seville, Malaga, Bilbao, to destinations across Europe, Asia, the Middle East, North America, and worldwide, ensuring seamless bedside-to-bedside patient transportation.',
                   es: 'Realizamos traslados médicos desde las principales ciudades de España, incluidas Madrid, Barcelona, Valencia, Sevilla, Málaga y Bilbao, hacia destinos en Europa, Asia, Oriente Medio, América del Norte y en todo el mundo, garantizando un transporte paciente cama a cama sin interrupciones.' },
@@ -6962,6 +7090,10 @@
                   en: 'Providing dedicated bed-to-bed ICU air ambulance and commercial airline stretcher services across all major international medical corridors from Spain with seamless end-to-end medical transportation.',
                   es: 'Proporcionamos ambulancias aéreas UCI cama a cama dedicadas y servicios de camilla en avión comercial en todos los principales corredores médicos internacionales desde España, con transporte médico integral sin interrupciones.' },
                 { sel: '#routes-popular-title', en: 'Most Requested Transfer Routes', es: 'Rutas de Traslado Más Solicitadas' },
+                { sel: '#region-title-asia', en: 'Asia & Subcontinent Routes', es: 'Rutas a Asia y al sur de Asia' },
+                { sel: '#region-title-middle-east', en: 'Middle East & Central Asia Routes', es: 'Rutas a Oriente Medio y Asia Central' },
+                { sel: '#region-title-europe-usa', en: 'USA, Canada & Europe Routes', es: 'Rutas a Estados Unidos, Canadá y Europa' },
+                { sel: '#region-title-africa', en: 'Africa Routes', es: 'Rutas a África' },
 
                 // ── FAQ Section ───────────────────────────────────────────────
                 { sel: '#faq-heading',
@@ -6988,7 +7120,7 @@
                   en: 'Many health insurance policies and international travel insurance plans include medical evacuation coverage. We assist with insurance documentation and pre-authorization. Contact our team with your policy details and we will confirm coverage and coordinate directly with your insurer.',
                   es: 'Muchas pólizas de seguro médico y planes de seguro de viaje internacional incluyen cobertura de evacuación médica. Ayudamos con la documentación del seguro y la preautorización. Contacte nuestro equipo con los detalles de su póliza y confirmaremos la cobertura y coordinaremos directamente con su aseguradora.' },
                 { sel: '#faq-q5', en: 'Is a flight medical escort sufficient or do I need a dedicated air ambulance from Spain?',
-                  es: '¿Es suficiente un escolta médico de vuelo o necesito una ambulancia aérea dedicada desde España?' },
+                  es: '¿Es suficiente un acompañamiento médico en vuelo comercial o necesito una ambulancia aérea desde España?' },
                 { sel: '#faq-a5',
                   en: "This depends entirely on the patient's medical condition. For critical, unstable patients on ventilator or ECMO support — a dedicated ICU air ambulance is mandatory. For stable patients who can sit or lie on a stretcher — a commercial flight with medical escort is safe and significantly more affordable. Our medical team assesses the patient's condition and recommends the right option.",
                   es: 'Esto depende completamente del estado médico del paciente. Para pacientes críticos e inestables con soporte de ventilador o ECMO, una ambulancia aérea UCI dedicada es obligatoria. Para pacientes estables que pueden sentarse o acostarse en una camilla, un vuelo comercial con escolta médico es seguro y significativamente más asequible. Nuestro equipo médico evalúa el estado del paciente y recomienda la opción correcta.' },
@@ -7114,6 +7246,44 @@
                 { sel: '#testimonials-title', en: '17,000+ Families Have Trusted Us — Here Is What They Say', es: 'Más de 17.000 familias han confiado en nosotros — Esto es lo que dicen' },
                 { sel: '#faq-subheading', en: 'Get clear answers about air ambulance costs, response times, and insurance coordination for Spain departures.', es: 'Obtenga respuestas claras sobre los costos de ambulancia aérea, los tiempos de respuesta y la coordinación de seguros para salidas desde España.' },
                 { sel: '#faq-cta-btn', en: 'Talk to an Expert', es: 'Hable con un experto' },
+
+                // ── Footer ───────────────────────────────────────────────────
+                { sel: '#ft-about-title', en: 'About the Company –', es: 'Sobre la empresa –' },
+                { sel: '#ft-about-text', en: 'Air Medical 24X7 coordinates domestic and international air ambulance services, medical evacuations, and patient repatriations. We arrange safe, carefully planned medical transfers for patients requiring specialised treatment, continued care, or assistance returning home. Through close coordination with families, hospitals, airlines, and medical professionals, we provide reliable, compassionate, and personalised support throughout every stage of the journey.', es: 'Air Medical 24X7 coordina servicios de ambulancia aérea nacionales e internacionales, evacuaciones médicas y repatriaciones de pacientes. Organizamos traslados médicos seguros y cuidadosamente planificados para pacientes que necesitan tratamiento especializado, continuidad asistencial o ayuda para regresar a casa. Gracias a una estrecha coordinación con familias, hospitales, aerolíneas y profesionales médicos, ofrecemos un apoyo fiable, humano y personalizado en cada etapa del trayecto.' },
+                { sel: '#ft-follow', en: 'Follow Us', es: 'Síguenos' },
+                { sel: '#ft-helpline-title', en: 'Global Helpline Numbers', es: 'Teléfonos internacionales' },
+                { sel: '#ft-popular-title', en: 'Popular Links', es: 'Enlaces populares' },
+                { sel: '#ft-quick-title', en: 'Quick Links', es: 'Enlaces rápidos' },
+                { sel: '#ft-c-usa', en: 'USA:', es: 'EE. UU.:' },
+                { sel: '#ft-c-uae', en: 'UAE:', es: 'EAU:' },
+                { sel: '#ft-c-canada', en: 'Canada:', es: 'Canadá:' },
+                { sel: '#ft-c-philippines', en: 'Philippines:', es: 'Filipinas:' },
+                { sel: '#ft-c-south-africa', en: 'South Africa:', es: 'Sudáfrica:' },
+                { sel: '#ft-c-turkey', en: 'Turkey:', es: 'Turquía:' },
+                { sel: '#ft-c-japan', en: 'Japan:', es: 'Japón:' },
+                { sel: '#ft-c-kenya', en: 'Kenya:', es: 'Kenia:' },
+                { sel: '#ft-c-saudi-arabia', en: 'Saudi Arabia:', es: 'Arabia Saudí:' },
+                { sel: '#ft-link-1', en: 'Air Ambulance', es: 'Ambulancia aérea' },
+                { sel: '#ft-link-2', en: 'Airline Stretcher Services', es: 'Servicios de camilla en vuelo comercial' },
+                { sel: '#ft-link-3', en: 'Flight Medical Escort Services', es: 'Servicios de acompañamiento médico en vuelo' },
+                { sel: '#ft-link-4', en: 'ECMO Transfer Services', es: 'Servicios de traslado con ECMO' },
+                { sel: '#ft-link-5', en: 'Organ Transplant Assistance', es: 'Asistencia en trasplante de órganos' },
+                { sel: '#ft-link-6', en: 'Medical Tourism', es: 'Turismo médico' },
+                { sel: '#ft-link-7', en: 'Medical Travel Assistance', es: 'Asistencia en viajes médicos' },
+                { sel: '#ft-link-8', en: 'Home Health Care', es: 'Atención sanitaria a domicilio' },
+                { sel: '#ft-link-9', en: 'Hospital Acceptance', es: 'Aceptación hospitalaria' },
+                { sel: '#ft-link-10', en: 'Doctor Appointment', es: 'Cita médica' },
+                { sel: '#ft-link-11', en: 'Second Opinion Services', es: 'Servicios de segunda opinión' },
+                { sel: '#ft-link-12', en: 'Home', es: 'Inicio' },
+                { sel: '#ft-link-13', en: 'About Us', es: 'Sobre nosotros' },
+                { sel: '#ft-link-14', en: 'Latest Blogs', es: 'Últimos blogs' },
+                { sel: '#ft-link-15', en: 'Global Pages', es: 'Páginas globales' },
+                { sel: '#ft-es-helpline', en: 'Spain Emergency Helpline', es: 'Línea de emergencias de España' },
+                { sel: '#ft-tollfree-m', en: 'Toll Free', es: 'Llamada gratuita' },
+                { sel: '#ft-tollfree-d', en: 'Toll Free', es: 'Llamada gratuita' },
+                { sel: '#ft-copyright', en: '© Air Medical 24X7. All Rights Reserved.', es: '© Air Medical 24X7. Todos los derechos reservados.' },
+                { sel: '#ft-privacy', en: 'Privacy Policy', es: 'Política de privacidad' },
+                { sel: '#ft-terms', en: 'Terms of Use', es: 'Condiciones de uso' },
 
 
             ];
