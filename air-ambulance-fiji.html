@@ -422,9 +422,8 @@
                 <div
                     class="quote-form-mobile p-6 md:p-10 bg-white rounded-3xl shadow-2xl w-full lg:w-[45%] lg:max-w-md">
                     <div class="mb-5 text-center">
-                        <h3
-                            class="font-headline text-lg sm:text-xl md:text-2xl font-extrabold text-primary mb-1 whitespace-nowrap">
-                            Request an Air Ambulance Quote
+                        <h3 class="font-headline text-lg sm:text-xl font-extrabold text-primary mb-1">
+                            Get Assistance for Your Patient Transfer
                         </h3>
                         <p class="text-slate-500 text-[10px] sm:text-[11px] font-semibold leading-normal">
                             No obligation &bull; Confidential assessment &bull; Response within 30 minutes
@@ -560,7 +559,7 @@
                     data-delay="200">
                     <div
                         class="w-[74px] h-[74px] rounded-lg bg-white shadow-sm flex items-center justify-center border border-primary/5 mb-4">
-                        <img src="assets/logo/FAA Logo.png" alt="FAA-Approved Medical Equipment"
+                        <img src="assets/logo/medical-heart-stethoscope-logo.webp" alt="FAA-Approved Medical Equipment"
                             class="w-full h-full object-contain rounded-lg" />
                     </div>
                     <h3
@@ -7891,171 +7890,300 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-[#001c37] text-white py-10 px-6 md:px-12 relative overflow-hidden text-sm">
+    <footer class="bg-[#001c37] text-white pt-14 md:pt-16 pb-8 px-6 md:px-12 relative overflow-hidden text-sm">
         <div class="absolute inset-0 bg-gradient-to-t from-secondary/5 to-transparent pointer-events-none"></div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 max-w-7xl mx-auto relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1.25fr_1.1fr_1fr_1.05fr] gap-10 xl:gap-12 max-w-7xl mx-auto relative z-10">
             <div class="scroll-reveal-up">
-                <div class="flex justify-between items-center mb-4">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
                     <a href="https://airmedical24x7.com/"
                         class="flex items-center gap-3 group cursor-pointer hover:opacity-80 transition-opacity">
                         <img src="assets/air-medical-logo.webp"
                             alt="Air Medical Fiji &ndash; Air Ambulance Service in Fiji"
-                            class="h-12 w-auto object-contain brightness-0 invert" />
+                            class="h-12 w-auto object-contain brightness-0 invert -ml-[10px]" />
                     </a>
-                    <a onclick="return gtag_report_phone_conversion(this.href);" href="tel:0008000504740"
-                        class="flex items-center gap-1.5 md:hidden font-headline font-extrabold text-white hover:text-secondary transition-all hover:scale-105 active:scale-95">
-                        <span class="material-symbols-outlined text-[#ff1744] text-2xl font-bold"
-                            style="font-variation-settings: 'FILL' 0, 'wght' 600;">call</span>
-                        <span class="text-base tracking-tight">000-800-050-4740</span>
+                    <a href="tel:0008000504740" onclick="return gtag_report_phone_conversion(this.href);"
+                        class="md:hidden flex items-stretch bg-white border-2 border-[#ff1744] rounded-[10px] overflow-hidden shrink-0">
+                        <span class="flex items-center bg-[#ff1744] pl-2.5 pr-4 shrink-0 [clip-path:polygon(0_0,100%_0,72%_100%,0_100%)]">
+                            <span class="material-symbols-outlined text-white text-xl leading-none"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">phone_in_talk</span>
+                        </span>
+                        <span class="flex flex-col justify-center py-1.5 pr-3 pl-0.5">
+                            <span class="text-slate-600 text-[9px] font-extrabold uppercase tracking-[0.14em] leading-none mb-0.5">Toll Free</span>
+                            <span class="font-headline text-[15px] font-black text-[#0b1f3a] tracking-tight leading-tight whitespace-nowrap">000-800-050-4740</span>
+                        </span>
                     </a>
                 </div>
-                <p class="text-white font-black uppercase tracking-widest text-[9px] mb-2 leading-relaxed">
-                    Air Medical 24X7 &mdash; Global Air Ambulance Services
-                </p>
-                <p class="text-white text-xs mb-6 leading-relaxed">
-                    Trusted worldwide for safe, precise, and reliable medical evacuation.
-                    Available 24X7. </p>
-            </div>
-
-            <!-- Column 2 (Center) -->
-            <div class="scroll-reveal-up delay-100 flex flex-col items-center">
-                <h5 class="text-sm font-black uppercase tracking-[0.2em] mb-4 text-white w-full text-center">
-                    Global Helpline Numbers</h5>
-                <div class="inline-flex flex-col gap-2.5 text-[13px] font-semibold">
-                    <a href="tel:+18335186535" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">USA</span>
-                        <span class="font-mono text-[13px] tracking-wide">+1 833-518-6535</span>
+                <!-- About Us -->
+                <h5 class="inline-block font-headline text-base md:text-lg font-extrabold uppercase tracking-tight [word-spacing:0.25em] text-[#ff1744] pb-1 mb-5 border-b-[3px] border-[#3d55a8]">About the Company &ndash; <span class="whitespace-nowrap">Air Medical 24X7</span></h5>
+                <p class="text-white text-sm md:text-[15px] leading-relaxed">
+                    Air Medical 24X7 coordinates domestic and international air ambulance services, medical
+                    evacuations, and patient repatriations. We arrange safe, carefully planned medical transfers
+                    for patients requiring specialised treatment, continued care, or assistance returning home.
+                    Through close coordination with families, hospitals, airlines, and medical professionals, we
+                    provide reliable, compassionate, and personalised support throughout every stage of the
+                    journey.</p>
+                <!-- Emails -->
+                <div class="flex flex-col gap-2 mt-6 text-sm md:text-[15px]">
+                    <a href="mailto:gcc@airmedical24x7.com" class="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-[#ff1744] text-xl"
+                            style="font-variation-settings: 'FILL' 1, 'wght' 500;">mail</span>gcc@airmedical24x7.com</a>
+                    <a href="mailto:info@airmedical24x7.com" class="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-[#ff1744] text-xl"
+                            style="font-variation-settings: 'FILL' 1, 'wght' 500;">mail</span>info@airmedical24x7.com</a>
+                </div>
+                <!-- Follow Us -->
+                <h5 class="font-headline text-sm md:text-base font-extrabold uppercase tracking-tight text-[#ff1744] mt-7 mb-4">Follow Us</h5>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="https://www.facebook.com/airmedical24x7/" aria-label="Facebook" rel="noopener noreferrer nofollow"
+                        class="w-11 h-11 rounded-[50%] border border-white/20 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#ff1744] hover:border-[#ff1744] transition-colors duration-300">
+                        <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" /></svg>
                     </a>
-                    <a href="tel:+9718000160098" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">UAE</span>
-                        <span class="font-mono text-[13px] tracking-wide">+971 800 016 0098</span>
+                    <a href="https://www.instagram.com/airmedical24x7/" aria-label="Instagram" rel="noopener noreferrer nofollow"
+                        class="w-11 h-11 rounded-[50%] border border-white/20 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#ff1744] hover:border-[#ff1744] transition-colors duration-300">
+                        <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
                     </a>
-                    <a href="tel:+448002294751" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">UK</span>
-                        <span class="font-mono text-[13px] tracking-wide">+44 800 229 4751</span>
+                    <a href="https://in.linkedin.com/company/airmedical24x7" aria-label="LinkedIn"
+                        class="w-11 h-11 rounded-[50%] border border-white/20 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#ff1744] hover:border-[#ff1744] transition-colors duration-300">
+                        <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
                     </a>
-                    <a href="tel:+18337257598" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Canada</span>
-                        <span class="font-mono text-[13px] tracking-wide">+1 833-725-7598</span>
+                    <a href="https://x.com/airmedical24x7" aria-label="X" rel="noopener noreferrer nofollow"
+                        class="w-11 h-11 rounded-[50%] border border-white/20 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#ff1744] hover:border-[#ff1744] transition-colors duration-300">
+                        <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.045 4.126H5.078z" /></svg>
                     </a>
-                    <a href="tel:+8412032123" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Vietnam</span>
-                        <span class="font-mono text-[13px] tracking-wide">+84 1203 2123</span>
-                    </a>
-                    <a href="tel:+63180015500181" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Philippines</span>
-                        <span class="font-mono text-[13px] tracking-wide">+63 1800 1 550 0181</span>
-                    </a>
-                    <a href="tel:+2484632054" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Seychelles</span>
-                        <span class="font-mono text-[13px] tracking-wide">+248 4 632 054</span>
-                    </a>
-                    <a href="tel:+27800010868" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">South Africa</span>
-                        <span class="font-mono text-[13px] tracking-wide">+27 80 001 0868</span>
-                    </a>
-                    <a href="tel:+255800120158" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Tanzania</span>
-                        <span class="font-mono text-[13px] tracking-wide">+255 800 12 0158</span>
-                    </a>
-                    <a href="tel:+908006213131" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Turkey</span>
-                        <span class="font-mono text-[13px] tracking-wide">+90 800 621 3131</span>
-                    </a>
-                    <a href="tel:+818001705180" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Japan</span>
-                        <span class="font-mono text-[13px] tracking-wide">+81 800-170-5180</span>
-                    </a>
-                    <a href="tel:+254800230119" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Kenya</span>
-                        <span class="font-mono text-[13px] tracking-wide">+254 800 230 119</span>
-                    </a>
-                    <a href="tel:+9668001010817" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Saudi Arabia</span>
-                        <span class="font-mono text-[13px] tracking-wide">+966 800 101 0817</span>
-                    </a>
-                    <a href="tel:+611800679923" onclick="return gtag_report_phone_conversion(this.href);"
-                        class="text-white hover:text-secondary transition-colors flex items-center gap-4">
-                        <span class="w-24 inline-block text-white font-normal text-left">Australia</span>
-                        <span class="font-mono text-[13px] tracking-wide">+61 1800 679 923</span>
+                    <a href="https://www.youtube.com/@airmedical24X7" aria-label="YouTube" rel="noopener noreferrer nofollow"
+                        class="w-11 h-11 rounded-[50%] border border-white/20 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#ff1744] hover:border-[#ff1744] transition-colors duration-300">
+                        <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
                     </a>
                 </div>
             </div>
 
-            <!-- Column 3 (Right) -->
-            <div class="scroll-reveal-up delay-200 text-center md:text-right">
-                <h5 class="text-sm md:text-base font-extrabold uppercase tracking-[0.2em] mb-4 text-white">24X7 Fiji Emergency Helpline</h5>
-                <a onclick="return gtag_report_phone_conversion(this.href);" href="tel:0008000504740"
-                    class="font-headline text-xl font-black text-white hover:text-secondary mb-4 flex items-center justify-center md:justify-end gap-1.5 tracking-tighter whitespace-nowrap">
-                    Toll Free
-                    <span class="material-symbols-outlined text-[#ff1744] text-lg md:text-xl"
-                        style="font-variation-settings: 'FILL' 0, 'wght' 800;">call</span>
-                    000-800-050-4740
-                </a>
-                <div class="flex justify-center md:justify-end items-center gap-6 mt-6">
-                    <!-- Social Media Links -->
-                    <a href="https://www.facebook.com/airmedical24x7/"
-                        class="text-slate-500 hover:text-white transition-all duration-300 transform hover:scale-110"
-                        rel="noopener noreferrer nofollow">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-                        </svg>
-                    </a>
-                    <a href="https://www.instagram.com/airmedical24x7/"
-                        class="text-slate-500 hover:text-white transition-all duration-300 transform hover:scale-110"
-                        rel="noopener noreferrer nofollow">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                        </svg>
-                    </a>
-                    <a href="https://in.linkedin.com/company/airmedical24x7"
-                        class="text-slate-500 hover:text-white transition-all duration-300 transform hover:scale-110">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
-                    </a>
-                    <a href="https://x.com/airmedical24x7"
-                        class="text-slate-500 hover:text-white transition-all duration-300 transform hover:scale-110"
-                        rel="noopener noreferrer nofollow">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.045 4.126H5.078z" />
-                        </svg>
-                    </a>
-                </div>
+            <!-- Column 2: Global Helpline Numbers -->
+            <div class="scroll-reveal-up">
+                <h5 class="inline-block font-headline text-base md:text-lg font-extrabold uppercase tracking-tight text-[#ff1744] pb-1 mb-5 border-b-[3px] border-[#3d55a8]">Global Helpline Numbers</h5>
+                <ul class="flex flex-col gap-2">
+                    <li>
+                        <a href="tel:+18335186535" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">USA:</span>
+                                <span class="text-[15px] whitespace-nowrap">+1 833-518-6535</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+9718000160098" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">UAE:</span>
+                                <span class="text-[15px] whitespace-nowrap">+971 800 016 0098</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+448002294751" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">UK:</span>
+                                <span class="text-[15px] whitespace-nowrap">+44 800 229 4751</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+18337257598" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Canada:</span>
+                                <span class="text-[15px] whitespace-nowrap">+1 833-725-7598</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+8412032123" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Vietnam:</span>
+                                <span class="text-[15px] whitespace-nowrap">+84 1203 2123</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+63180015500181" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Philippines:</span>
+                                <span class="text-[15px] whitespace-nowrap">+63 1800 1 550 0181</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+2484632054" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Seychelles:</span>
+                                <span class="text-[15px] whitespace-nowrap">+248 4 632 054</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+27800010868" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">South Africa:</span>
+                                <span class="text-[15px] whitespace-nowrap">+27 80 001 0868</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+255800120158" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Tanzania:</span>
+                                <span class="text-[15px] whitespace-nowrap">+255 800 12 0158</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+908006213131" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Turkey:</span>
+                                <span class="text-[15px] whitespace-nowrap">+90 800 621 3131</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+818001705180" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Japan:</span>
+                                <span class="text-[15px] whitespace-nowrap">+81 800-170-5180</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+254800230119" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Kenya:</span>
+                                <span class="text-[15px] whitespace-nowrap">+254 800 230 119</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+9668001010817" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Saudi Arabia:</span>
+                                <span class="text-[15px] whitespace-nowrap">+966 800 101 0817</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+611800679923" onclick="return gtag_report_phone_conversion(this.href);"
+                            class="group flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[#ff1744] text-lg shrink-0"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">call</span>
+                            <span class="xl:whitespace-nowrap"><span class="text-slate-300 uppercase tracking-wider text-[11px] font-extrabold">Australia:</span>
+                                <span class="text-[15px] whitespace-nowrap">+61 1800 679 923</span></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
 
-                <!-- Global Offices -->
-                <div class="mt-5 border-t border-white/5 pt-4 text-center md:text-right">
-                    <h5 class="text-[10px] font-black uppercase tracking-[0.2em] mb-4 text-slate-500">Global Office
-                    </h5>
-                    <div class="grid grid-cols-1 gap-4">
-                        <div>
-                            <p class="text-white font-bold text-[9px] uppercase tracking-widest mb-1">Dubai, UAE</p>
-                            <p class="text-slate-400 text-[10px] leading-tight max-w-xs ml-auto mr-auto md:mr-0">310 Garhoud Community Near Dubai International Airport Terminal-1, P.O. Box : 29086 Dubai &ndash; (U.A.E)</p>
-                        </div>
-                    </div>
+            <!-- Column 3: Popular Links -->
+            <div class="scroll-reveal-up">
+                <h5 class="inline-block font-headline text-base md:text-lg font-extrabold uppercase tracking-tight text-[#ff1744] pb-1 mb-5 border-b-[3px] border-[#3d55a8]">Popular Links</h5>
+                <ul class="flex flex-col gap-3 text-[15px]">
+                    <li>
+                        <a href="https://airmedical24x7.com/air-ambulance" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Air Ambulance</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/airline-stretcher-services" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Airline Stretcher Services</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/flight-medical-escort-services" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Flight Medical Escort Services</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/ECMO-transfer" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>ECMO Transfer Services</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/organ-transplant-assistance" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Organ Transplant Assistance</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/medical-tourism" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Medical Tourism</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/medical-travel-assistance" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Medical Travel Assistance</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/home-health-care" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Home Health Care</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/hospital-acceptance" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Hospital Acceptance</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/doctor-appointment" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Doctor Appointment</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/second-opinion-services" class="group flex items-center gap-2 leading-6 xl:whitespace-nowrap text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Second Opinion Services</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Quick Links + Fiji Emergency Helpline -->
+            <div class="scroll-reveal-up">
+                <h5 class="inline-block font-headline text-base md:text-lg font-extrabold uppercase tracking-tight text-[#ff1744] pb-1 mb-5 border-b-[3px] border-[#3d55a8]">Quick Links</h5>
+                <ul class="flex flex-col gap-3 text-[15px] md:mb-10">
+                    <li>
+                        <a href="https://airmedical24x7.com/" class="group flex items-center gap-2 leading-6 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Home</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/about-us" class="group flex items-center gap-2 leading-6 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>About Us</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/blogs" class="group flex items-center gap-2 leading-6 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Latest Blogs</a>
+                    </li>
+                    <li>
+                        <a href="https://airmedical24x7.com/countries" class="group flex items-center gap-2 leading-6 text-white/90 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px] leading-none text-[#ff1744] transition-transform duration-300 group-hover:translate-x-1">chevron_right</span>Global Pages</a>
+                    </li>
+                </ul>
+                <div class="hidden md:block">
+                    <h5 class="font-headline text-lg md:text-xl font-extrabold text-white leading-snug tracking-tight">
+                        <span class="inline-block bg-[#ff1744] text-white rounded-md px-2 py-0.5 mr-1">24X7</span>
+                        Fiji Emergency Helpline</h5>
+                    <span class="block w-14 h-[3px] bg-[#ff1744] rounded-[2px] mt-3 mb-5"></span>
+                    <a href="tel:0008000504740" onclick="return gtag_report_phone_conversion(this.href);"
+                        class="group flex items-stretch bg-white border-2 border-[#ff1744] rounded-[10px] overflow-hidden hover:shadow-[0_6px_20px_rgba(255,23,68,0.25)] transition-shadow duration-300">
+                        <span class="flex items-center bg-[#ff1744] pl-4 pr-6 shrink-0 [clip-path:polygon(0_0,100%_0,72%_100%,0_100%)]">
+                            <span class="material-symbols-outlined text-white text-[26px] leading-none"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 500;">phone_in_talk</span>
+                        </span>
+                        <span class="flex flex-col justify-center py-2.5 pr-5 pl-0.5 min-w-0">
+                            <span class="text-slate-600 text-[11px] font-extrabold uppercase tracking-[0.14em] leading-none mb-1">Toll Free</span>
+                            <span class="font-headline text-lg xl:text-xl font-black text-[#0b1f3a] tracking-tight leading-tight whitespace-nowrap">000-800-050-4740</span>
+                        </span>
+                    </a>
                 </div>
             </div>
         </div>
 
         <div
-            class="max-w-7xl mx-auto mt-6 pt-4 border-t border-white/5 relative z-10 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
+            class="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/10 relative z-10 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
             <!-- Left spacer (desktop only) to center the payment methods -->
             <div class="hidden md:block md:w-1/3"></div>
 
@@ -8071,7 +8199,7 @@
 
             <!-- Right: Copyright and links (Right Corner on Desktop) -->
             <div
-                class="text-slate-500 text-[10px] font-label text-center md:text-right order-2 md:order-3 mt-2 md:mt-0 flex flex-wrap justify-center md:justify-end items-center gap-3 md:w-1/3">
+                class="text-slate-400 text-[11px] font-label text-center md:text-right order-2 md:order-3 mt-2 md:mt-0 flex flex-wrap xl:flex-nowrap xl:whitespace-nowrap justify-center md:justify-end items-center gap-x-2.5 gap-y-1 md:w-1/3">
                 <span>&copy; Air Medical 24X7. All Rights Reserved.</span>
                 <span class="hidden md:inline text-slate-600">|</span>
                 <a href="https://airmedical24x7.com/privacy-policy"
